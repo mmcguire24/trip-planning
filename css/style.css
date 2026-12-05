@@ -36,7 +36,7 @@ a:hover { text-decoration-thickness: 2px; }
 header.site {
   background: var(--card);
   border-bottom: 1px solid var(--line);
-  position: sticky; top: 0; z-index: 10;
+  position: sticky; top: 0; z-index: 1000;
 }
 header.site .wrap {
   display: flex; align-items: center; justify-content: space-between;
@@ -110,7 +110,8 @@ tr:last-child td { border-bottom: none; }
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 18px 20px; margin: 12px 0; display: grid; grid-template-columns: 74px 1fr; gap: 4px 18px;
 }
-.day .num { grid-row: span 3; text-align: center; }
+.day .num { grid-column: 1; grid-row: span 4; text-align: center; }
+.day > :not(.num) { grid-column: 2; }
 .day .num b { display: block; font-size: 1.9rem; line-height: 1; color: var(--accent); }
 .day .num span { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .day h3 { margin: 0; font-size: 1.08rem; }
@@ -146,7 +147,8 @@ footer.site { border-top: 1px solid var(--line); color: var(--muted); font-size:
   header.site { position: static; }
   .hero h1 { font-size: 1.8rem; }
   .day { grid-template-columns: 1fr; }
-  .day .num { grid-row: auto; text-align: left; display: flex; gap: 8px; align-items: baseline; }
+  .day > :not(.num) { grid-column: auto; }
+  .day .num { grid-column: auto; grid-row: auto; text-align: left; display: flex; gap: 8px; align-items: baseline; }
   .checklist li { flex-wrap: wrap; }
   .checklist .when { min-width: 0; }
 }
@@ -159,7 +161,7 @@ footer.site { border-top: 1px solid var(--line); color: var(--muted); font-size:
 }
 
 /* ---------- route map ---------- */
-.map-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 18px 0 8px; }
+.map-box { position: relative; z-index: 0; isolation: isolate; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 18px 0 8px; }
 #route-map { height: 460px; }
 .map-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 14px; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); }
 .map-legend i { display: inline-block; vertical-align: middle; margin-right: 6px; }
@@ -177,3 +179,19 @@ footer.site { border-top: 1px solid var(--line); color: var(--muted); font-size:
 @media (max-width: 640px) { #route-map { height: 360px; } }
 @media print { .map-box { display: none; } }
 .day { scroll-margin-top: 80px; }
+
+/* ---------- photo links ---------- */
+a.ph {
+  display: inline-block; font-size: .75rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+  color: var(--blue-ink); background: var(--blue-soft); border-radius: 999px; padding: 0 8px; margin-left: 4px;
+  vertical-align: 1px;
+}
+a.ph:hover { background: #c9dcff; }
+.highlights { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); margin: 12px 0 0; }
+.highlights a {
+  display: flex; flex-direction: column; gap: 2px; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 14px; text-decoration: none; color: var(--ink);
+}
+.highlights a:hover { border-color: var(--accent); }
+.highlights a b::after { content: " 📷"; font-size: .85em; }
+.highlights a span { font-size: .82rem; color: var(--muted); }
