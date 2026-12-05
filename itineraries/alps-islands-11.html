@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Alps, Kyoto &amp; Islands · 11 days · Japan 2027</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -39,6 +40,19 @@
     <p style="margin:12px 0 0"><span class="pill green">New for everyone</span> marks stops nobody in the group has done. <span class="pill">Split option</span> marks optional classics for first-timers while the others do something else.</p>
   </section>
 
+  <h2 style="margin-top:8px">Route map</h2>
+  <p style="color:var(--muted);font-size:.9rem;margin:0">Click a pin for details and links to each day.</p>
+  <div class="map-box">
+    <div id="route-map" data-link-base="" role="img" aria-label="Map of the route: Tokyo, Takayama, Kyoto, Miyajima, Osaka, back to Tokyo"></div>
+    <div class="map-legend">
+      <span><i class="lg-pin"></i>Overnight stops (in order)</span>
+      <span><i class="lg-line"></i>Travel route</span>
+      <span><i class="lg-return"></i>Shinkansen back to Tokyo</span>
+      <span><i class="lg-trip"></i>Day trips &amp; stops along the way</span>
+      <span><i class="lg-opt"></i>Optional (Nikko)</span>
+    </div>
+  </div>
+
   <div class="note sakura">
     <strong>Date-dependent things to know</strong>
     <ul>
@@ -55,7 +69,7 @@
     <span class="stay">2 nights · Shinjuku or Ginza/Tokyo Station · 3 double rooms</span>
   </div>
 
-  <div class="day">
+  <div class="day" id="day-1">
     <div class="num"><span>Day</span><b>1</b><span>Arrive</span></div>
     <h3>Arrive Tokyo</h3>
     <div class="where">Haneda → hotel</div>
@@ -65,7 +79,7 @@
     </ul>
   </div>
 
-  <div class="day">
+  <div class="day" id="day-2">
     <div class="num"><span>Day</span><b>2</b><span>Tokyo</span></div>
     <h3>Markets, digital art and old Tokyo</h3>
     <div class="where">Tsukiji → Toyosu → Yanaka → Golden Gai</div>
@@ -84,7 +98,7 @@
     <span class="stay">2 nights · <b>the standout stay:</b> a ryokan with hot-spring baths and Hida beef kaiseki dinners</span>
   </div>
 
-  <div class="day travel">
+  <div class="day travel" id="day-3">
     <div class="num"><span>Day</span><b>3</b><span>Travel</span></div>
     <h3>Into the Japanese Alps</h3>
     <div class="where">Tokyo → Toyama (Hokuriku Shinkansen) → Takayama (Hida limited express), about 4–4.5 hrs</div>
@@ -96,7 +110,7 @@
     </ul>
   </div>
 
-  <div class="day">
+  <div class="day" id="day-4">
     <div class="num"><span>Day</span><b>4</b><span>Takayama</span></div>
     <h3>Morning markets and Shirakawa-go</h3>
     <div class="where">Takayama ⇄ Shirakawa-go by Nohi express bus (about 50 min each way)</div>
@@ -114,7 +128,7 @@
     <span class="stay">3 nights · near Kyoto Station (for the Miyazu train) or Shijo/Kawaramachi</span>
   </div>
 
-  <div class="day travel">
+  <div class="day travel" id="day-5">
     <div class="num"><span>Day</span><b>5</b><span>Travel</span></div>
     <h3>To Kyoto, then Fushimi Inari at dusk</h3>
     <div class="where">Takayama → Nagoya (Hida limited express) → Kyoto (shinkansen), about 3–3.5 hrs</div>
@@ -125,7 +139,7 @@
     </ul>
   </div>
 
-  <div class="day">
+  <div class="day" id="day-6">
     <div class="num"><span>Day</span><b>6</b><span>Kyoto</span></div>
     <h3>Golden Pavilion, then the Kurama–Kibune mountain hike</h3>
     <div class="where">North Kyoto</div>
@@ -137,7 +151,7 @@
     </ul>
   </div>
 
-  <div class="day">
+  <div class="day" id="day-7">
     <div class="num"><span>Day</span><b>7</b><span>Day trip</span></div>
     <h3>Miyazu and Amanohashidate on the Japan Sea</h3>
     <div class="where">Kyoto → Amanohashidate on the Hashidate limited express (about 2 hrs each way; few direct trains, so reserve)</div>
@@ -155,7 +169,7 @@
     <span class="stay">1 night · ryokan on Miyajima island (second standout stay)</span>
   </div>
 
-  <div class="day travel">
+  <div class="day travel" id="day-8">
     <div class="num"><span>Day</span><b>8</b><span>Travel</span></div>
     <h3>Hiroshima, then the island</h3>
     <div class="where">Kyoto → Hiroshima by shinkansen (about 1h40) → Miyajima by JR and ferry (about 45 min)</div>
@@ -171,7 +185,7 @@
     <span class="stay">1 night · Namba</span>
   </div>
 
-  <div class="day travel">
+  <div class="day travel" id="day-9">
     <div class="num"><span>Day</span><b>9</b><span>Travel</span></div>
     <h3>Hike Mt Misen, then party in Osaka</h3>
     <div class="where">Miyajima → Hiroshima → Shin-Osaka, about 2–2.5 hrs</div>
@@ -188,7 +202,7 @@
     <span class="stay">1 night · somewhere easy for Haneda: Shinagawa, Hamamatsucho or Ginza</span>
   </div>
 
-  <div class="day travel">
+  <div class="day travel" id="day-10">
     <div class="num"><span>Day</span><b>10</b><span>Travel</span></div>
     <h3>Back to Tokyo, and a farewell dinner</h3>
     <div class="where">Shin-Osaka → Tokyo by shinkansen, about 2.5 hrs</div>
@@ -200,7 +214,7 @@
     </ul>
   </div>
 
-  <div class="day travel">
+  <div class="day travel" id="day-11">
     <div class="num"><span>Day</span><b>11</b><span>Depart</span></div>
     <h3>Last morning and fly home</h3>
     <div class="where">Hotel → Haneda, about 30 min</div>
@@ -246,5 +260,7 @@
 <footer class="site">
   <div class="wrap">Draft itinerary. Check train times, festival dates, tide tables and prices before booking. · <a href="../planning.html">Booking timeline →</a></div>
 </footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="../js/route-map.js"></script>
 </body>
 </html>

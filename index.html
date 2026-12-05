@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Japan 2027 · Family Trip Planner</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -44,6 +45,17 @@
       <p>Takayama's sake breweries and Shirakawa-go, Kyoto's mountain trails, Miyazu on the Japan Sea, Hiroshima, the Mt Misen hike, an Osaka night out, and a farewell dinner back in Tokyo.</p>
       <a class="go" href="itineraries/alps-islands-11.html">See the plan</a>
     </article>
+  </div>
+
+  <div class="map-box">
+    <div id="route-map" data-link-base="itineraries/alps-islands-11.html" role="img" aria-label="Map of the route: Tokyo, Takayama, Kyoto, Miyajima, Osaka, back to Tokyo"></div>
+    <div class="map-legend">
+      <span><i class="lg-pin"></i>Overnight stops (in order)</span>
+      <span><i class="lg-line"></i>Travel route</span>
+      <span><i class="lg-return"></i>Shinkansen back to Tokyo</span>
+      <span><i class="lg-trip"></i>Day trips &amp; stops along the way</span>
+      <span><i class="lg-opt"></i>Optional (Nikko)</span>
+    </div>
   </div>
 
   <h2>Earlier generic drafts</h2>
@@ -152,5 +164,7 @@
 <footer class="site">
   <div class="wrap">Family trip planning site · Draft itineraries. Check prices, hours and bloom forecasts before booking.</div>
 </footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="js/route-map.js"></script>
 </body>
 </html>

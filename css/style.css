@@ -157,3 +157,23 @@ footer.site { border-top: 1px solid var(--line); color: var(--muted); font-size:
   body { background: #fff; }
   .day, .card { break-inside: avoid; }
 }
+
+/* ---------- route map ---------- */
+.map-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 18px 0 8px; }
+#route-map { height: 460px; }
+.map-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 14px; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); }
+.map-legend i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.lg-line { width: 26px; height: 0; border-top: 4px solid var(--accent); }
+.lg-return { width: 26px; height: 0; border-top: 4px dotted var(--blue-ink); }
+.lg-trip { width: 12px; height: 12px; border-radius: 50%; background: var(--green); }
+.lg-opt { width: 12px; height: 12px; border-radius: 50%; border: 2px dashed #6b7280; }
+.lg-pin { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); }
+.map-pin span {
+  display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,.35);
+}
+.leaflet-popup-content { font-family: inherit; font-size: .9rem; line-height: 1.45; }
+@media (max-width: 640px) { #route-map { height: 360px; } }
+@media print { .map-box { display: none; } }
+.day { scroll-margin-top: 80px; }
