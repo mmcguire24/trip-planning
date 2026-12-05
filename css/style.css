@@ -191,3 +191,13 @@ footer.site { border-top: 1px solid var(--line); color: var(--muted); font-size:
 .photos .credit:hover { text-decoration: underline; }
 .card .cover { margin: -20px -20px 14px; }
 .card .cover img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; display: block; }
+
+/* Stays page */
+.stay-card { position: relative; scroll-margin-top: 80px; }
+.stay-card.picked { outline: 2px solid var(--green, #166534); }
+.stay-card .shortlist { position: absolute; top: 14px; right: 16px; font-size: .8rem; color: var(--muted); cursor: pointer; }
+.stay-card h3 { padding-right: 90px; }
+.stay-card .price, .stay-card .watch { font-size: .9rem; }
+.stay-card .watch { color: #9a3412; }
+.stay-card .links { font-size: .85rem; margin-top: auto; }
+.section-city h2 .lg-pin { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-size: .8rem; vertical-align: middle; }
