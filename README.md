@@ -29,7 +29,7 @@ Each page is a plain HTML file. To change a day, edit its `<div class="day">` bl
 ## Maps and photos
 
 - Route maps are drawn by `js/route-map.js` from the definitions in `js/maps-data.js`. A page shows one with `<div data-map="name">`.
-- Photos are freely licensed images from Wikimedia Commons, resized into `img/`, with their credits in `data/photos.json`. A page shows them with `<div class="photos" data-photos="key1,key2"></div>`. After changing either, run `python3 tools/photos.py` to fill the photo strips and rebuild `credits.html`.
+- Photos are freely licensed images from Wikimedia Commons and Flickr (via the Openverse search API), resized into `img/`, with their credits in `data/photos.json`. A page shows them with `<div class="photos" data-photos="key1,key2"></div>`. After changing either, run `python3 tools/photos.py` to fill the photo strips and rebuild `credits.html`.
 
 ## NYC weekend getaways (`nyc-weekends/`)
 
