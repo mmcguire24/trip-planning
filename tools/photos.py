@@ -2,7 +2,8 @@
 """Fill photo strips and the credits page from data/photos.json.
 
 Every <div class="photos" data-photos="key1,key2"></div> in the site's HTML gets
-captioned <figure>s for those keys (images live in img/<key>.jpg). credits.html is
+captioned <figure>s for those keys (photographer credits
+live only on credits.html, linked from each page's footer) (images live in img/<key>.jpg). credits.html is
 rebuilt with the author and license of every photo in use. Re-run after editing
 data/photos.json or changing data-photos lists:
 
@@ -16,16 +17,12 @@ STRIP = re.compile(r'(<div class="photos" data-photos="([^"]*)">)(.*?)(</div>)',
 esc = html.escape
 
 
-def short(name, n=40):
-    return name if len(name) <= n else name[: n - 1].rstrip() + '…'
-
 
 def figure(key, prefix):
     p = LIB[key]
     return (
         f'\n      <figure><img src="{prefix}img/{key}.jpg" alt="{esc(p["title"])}" loading="lazy" width="{p["w"]}" height="{p["h"]}">'
-        f'<figcaption>{esc(p["title"])}<a class="credit" href="{esc(p["page"])}" target="_blank" rel="noopener">'
-        f'Photo: {esc(short(p["artist"] or "Unknown"))} · {esc(p["license"])}</a></figcaption></figure>'
+        f'<figcaption>{esc(p["title"])}</figcaption></figure>'
     )
 
 
