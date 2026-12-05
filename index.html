@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Japan 2027 · Family Trip Planner</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -14,7 +13,10 @@
     <nav class="main">
       <a href="./" aria-current="page">Overview</a>
       <a href="itineraries/alps-islands-11.html">★ Alps &amp; Islands</a>
-      <a href="planning.html">Planning &amp; bookings</a>
+      <a href="itineraries/tokyo-sendai-10.html">Tokyo &amp; Sendai</a>
+      <a href="itineraries/alps-villages-10.html">Alps &amp; Kiso villages</a>
+      <a href="village-options.html">Village options</a>
+      <a href="planning.html">Planning</a>
     </nav>
   </div>
 </header>
@@ -23,55 +25,54 @@
   <section class="hero">
     <div class="eyebrow">Family trip · 6 adults · April 2027</div>
     <h1>Japan in spring</h1>
-    <p class="lede">About 10 days in April, after the cherry-blossom rush and before Golden Week. It mixes food, temples, mountains, islands and nightlife, with plenty that's new even for those of us who've been before.</p>
+    <p class="lede">About 10 days in April, after the cherry-blossom rush and before Golden Week. Three draft itineraries to compare, all looping from Tokyo, with plenty that's new even for those of us who've been before.</p>
   </section>
 
   <div class="note sakura">
-    <strong>Status: draft for family discussion</strong>
-    Our working itinerary is <a href="itineraries/alps-islands-11.html">Alps, Kyoto &amp; Islands</a>, built around what we've decided so far. Dates aren't fixed yet.
-    The <a href="planning.html">Planning &amp; bookings</a> page covers what has to be booked and when.
+    <strong>Status: comparing drafts</strong>
+    There are three full itineraries and one page of village ideas. Each itinerary page has a route map, day-by-day plans with photos, and a booking timeline. Dates aren't fixed yet.
   </div>
 
-  <h2>The plan</h2>
+  <h2>The itineraries</h2>
   <div class="grid">
-    <article class="card" style="border:2px solid var(--accent)">
+    <article class="card">
+      <div class="photos" data-photos="itsukushima">
+      <figure><img src="img/itsukushima.jpg" alt="Itsukushima&#x27;s floating torii" loading="lazy" width="960" height="720"><figcaption>Itsukushima&#x27;s floating torii<a class="credit" href="https://commons.wikimedia.org/wiki/File:Itsukushima_Shrine_Torii_Gate_(13890465459).jpg" target="_blank" rel="noopener">Photo: redlegsfan21 · CC BY-SA 2.0</a></figcaption></figure>
+    </div>
       <h3>★ Alps, Kyoto &amp; Islands</h3>
-      <div class="meta">11 days (10-day version included) · loop from Tokyo · 2 ryokan nights</div>
-      <div><span class="pill">Tokyo 2n</span><span class="pill">Takayama 2n</span><span class="pill">Kyoto 3n</span><span class="pill">Miyajima 1n</span><span class="pill">Osaka 1n</span><span class="pill">Tokyo 1n</span></div>
-      <p>Takayama's sake breweries and Shirakawa-go, Kyoto's mountain trails, Miyazu on the Japan Sea, Hiroshima, the Mt Misen hike, an Osaka night out, and a farewell dinner back in Tokyo.</p>
+      <div class="meta">11 days (10-day version included) · 2 ryokan nights</div>
+      <div><span class="pill">Tokyo</span><span class="pill">Takayama</span><span class="pill">Kyoto + Miyazu</span><span class="pill">Miyajima</span><span class="pill">Osaka</span></div>
+      <p>The most variety: sake breweries and Shirakawa-go, Kyoto's mountain trails, Amanohashidate, Hiroshima, the Mt Misen hike and an Osaka night out. Includes Kyoto.</p>
       <a class="go" href="itineraries/alps-islands-11.html">See the plan</a>
     </article>
-  </div>
-
-  <div class="map-box">
-    <div id="route-map" data-link-base="itineraries/alps-islands-11.html" role="img" aria-label="Map of the route: Tokyo, Takayama, Kyoto, Miyajima, Osaka, back to Tokyo"></div>
-    <div class="map-legend">
-      <span><i class="lg-pin"></i>Overnight stops (in order)</span>
-      <span><i class="lg-line"></i>Travel route</span>
-      <span><i class="lg-return"></i>Shinkansen back to Tokyo</span>
-      <span><i class="lg-trip"></i>Day trips &amp; stops along the way</span>
-      <span><i class="lg-opt"></i>Optional (Nikko)</span>
+    <article class="card">
+      <div class="photos" data-photos="ginzan">
+      <figure><img src="img/ginzan.jpg" alt="Ginzan Onsen" loading="lazy" width="960" height="640"><figcaption>Ginzan Onsen<a class="credit" href="https://commons.wikimedia.org/wiki/File:%E9%8A%80%E5%B1%B1%E6%B8%A9%E6%B3%89_Ginzan_Onsen_(7809473788).jpg" target="_blank" rel="noopener">Photo: ume-y · CC BY 2.0</a></figcaption></figure>
     </div>
-  </div>
-
-  <h2>Things we're hoping to see</h2>
-  <p style="color:var(--muted);font-size:.9rem;margin:0">Click any of these to open photos in a new tab.</p>
-  <div class="highlights">
-    <a href="https://www.google.com/search?tbm=isch&q=Yanaka+Ginza+Tokyo+old+town" target="_blank" rel="noopener"><b>Yanaka</b><span>Old wooden Tokyo · Day 2</span></a>
-    <a href="https://www.google.com/search?tbm=isch&q=teamLab+Planets+Tokyo" target="_blank" rel="noopener"><b>teamLab Planets</b><span>Walk-through digital art · Day 2</span></a>
-    <a href="https://www.google.com/search?tbm=isch&q=Golden+Gai+Shinjuku+bars" target="_blank" rel="noopener"><b>Golden Gai</b><span>Tiny bars in Shinjuku · Day 2</span></a>
-    <a href="https://www.google.com/search?tbm=isch&q=Sanmachi+Suji+Takayama+old+town" target="_blank" rel="noopener"><b>Takayama old town</b><span>Sake breweries, Hida beef · Days 3–4</span></a>
-    <a href="https://www.google.com/search?tbm=isch&q=Shirakawa-go+thatched+village" target="_blank" rel="noopener"><b>Shirakawa-go</b><span>Thatched-roof village · Day 4</span></a>
-    <a href="https://www.google.com/search?tbm=isch&q=Fushimi+Inari+torii+gates+evening" target="_blank" rel="noopener"><b>Fushimi Inari</b><span>Thousands of torii gates · Day 5</span></a>
-    <a href="https://www.google.com/search?tbm=isch&q=Kinkaku-ji+Golden+Pavilion" target="_blank" rel="noopener"><b>Kinkaku-ji</b><span>The Golden Pavilion · Day 6</span></a>
-    <a href="https://www.google.com/search?tbm=isch&q=Kurama+Kibune+hiking+trail" target="_blank" rel="noopener"><b>Kurama–Kibune hike</b><span>Mountain trail between temple and shrine · Day 6</span></a>
-    <a href="https://www.google.com/search?tbm=isch&q=Amanohashidate+view+Kasamatsu+Park" target="_blank" rel="noopener"><b>Amanohashidate</b><span>Miyazu's "bridge to heaven" · Day 7</span></a>
-    <a href="https://www.google.com/search?tbm=isch&q=Ine+no+Funaya+boathouses" target="_blank" rel="noopener"><b>Ine boathouses</b><span>Fishing village on the water · Day 7</span></a>
-    <a href="https://www.google.com/search?tbm=isch&q=Hiroshima+Peace+Memorial+Park+A-Bomb+Dome" target="_blank" rel="noopener"><b>Hiroshima Peace Park</b><span>A-Bomb Dome and museum · Day 8</span></a>
-    <a href="https://www.google.com/search?tbm=isch&q=Miyajima+floating+torii+sunset" target="_blank" rel="noopener"><b>Miyajima torii</b><span>The floating gate at sunset · Day 8</span></a>
-    <a href="https://www.google.com/search?tbm=isch&q=Mt+Misen+summit+view+Miyajima" target="_blank" rel="noopener"><b>Mt Misen</b><span>Summit hike over the Inland Sea · Day 9</span></a>
-    <a href="https://www.google.com/search?tbm=isch&q=Dotonbori+Osaka+night" target="_blank" rel="noopener"><b>Osaka nights</b><span>Shinsekai and Dotonbori · Day 9</span></a>
-    <a href="https://www.google.com/search?tbm=isch&q=Shimokitazawa+streets" target="_blank" rel="noopener"><b>Shimokitazawa</b><span>Vintage shops and cafés · Day 10</span></a>
+      <h3>Tokyo, Sendai &amp; Yamagata</h3>
+      <div class="meta">10 days · least transit · 1 ryokan night</div>
+      <div><span class="pill">Tokyo</span><span class="pill">Sendai</span><span class="pill">Matsushima</span><span class="pill">Yamadera</span><span class="pill">Ginzan Onsen</span></div>
+      <p>Quiet Tokyo neighborhoods, beef tongue in Sendai, the pine islands of Matsushima, a cliffside temple and a gas-lit onsen village. Sendai's blossoms usually peak mid-April.</p>
+      <a class="go" href="itineraries/tokyo-sendai-10.html">See the plan</a>
+    </article>
+    <article class="card">
+      <div class="photos" data-photos="kamikochi">
+      <figure><img src="img/kamikochi.jpg" alt="Kappa Bridge, Kamikōchi (in autumn)" loading="lazy" width="960" height="640"><figcaption>Kappa Bridge, Kamikōchi (in autumn)<a class="credit" href="https://commons.wikimedia.org/wiki/File:Kamikochi_-_Kamikochi6538.jpg" target="_blank" rel="noopener">Photo: lumoplank · CC0</a></figcaption></figure>
+    </div>
+      <h3>Alps &amp; Kiso Valley villages</h3>
+      <div class="meta">10 days · most nature · late April only</div>
+      <div><span class="pill">Tokyo</span><span class="pill">Matsumoto</span><span class="pill">Kamikōchi</span><span class="pill">Magome</span><span class="pill">Tsumago</span></div>
+      <p>Matsumoto's black castle, two nights in an alpine valley, and the old Nakasendo road walk between Edo-era post towns. Needs dates around April 20–28 for Kamikōchi to be open.</p>
+      <a class="go" href="itineraries/alps-villages-10.html">See the plan</a>
+    </article>
+    <article class="card">
+      <div class="photos" data-photos="ouchijuku"></div>
+      <h3>Quieter village options</h3>
+      <div class="meta">Ideas · 4 regions</div>
+      <div><span class="pill">Gokayama</span><span class="pill">Hida Furukawa</span><span class="pill">Obuse</span><span class="pill">Shibu Onsen</span><span class="pill">Aizu</span></div>
+      <p>Four quieter regions that could fill the middle of the trip: Hokuriku and Hida, northern Nagano, Aizu and Ouchi-juku, or Sendai and Ginzan.</p>
+      <a class="go" href="village-options.html">See the options</a>
+    </article>
   </div>
 
   <div class="note green">
@@ -90,20 +91,21 @@
     <li><b>Length:</b> about 10 days, with some flexibility.</li>
     <li><b>Interests:</b> food and drink, temples and gardens, nature and hiking, cities and nightlife. A bit of everything.</li>
     <li><b>Stays:</b> not a budget trip, with at least one standout stay. We're planning two ryokan nights.</li>
-    <li><b>Regions:</b> Takayama / the Japanese Alps and Hiroshima / Miyajima, plus Kyoto with a Miyazu day trip. Part of the group has been before, so the classics are optional "split" activities.</li>
+    <li><b>Priorities:</b> villages and culture, good food, fewer tourists. Nature is a bonus.</li>
+    <li><b>Already seen by some of us:</b> parts of Tokyo, Hakone and Kyoto, so the plans favor new places.</li>
   </ul>
 
   <h2>Good to know</h2>
   <ul>
-    <li><b>Round-trip flights to Tokyo</b>, ideally into Haneda, which is 30 minutes from the city. The plan loops back to Tokyo for the last night.</li>
+    <li><b>Round-trip flights to Tokyo Haneda.</b> Every plan loops back to Tokyo.</li>
     <li><b>Ship big suitcases</b> between hotels with <i>takkyubin</i> luggage forwarding (about ¥2,000–3,500 per bag, next-day delivery), and travel with carry-ons.</li>
     <li><b>Six people means planning ahead:</b> reserve dinners, take two taxis, and book rooms early.</li>
   </ul>
 
   <h2>Still open</h2>
   <ul>
-    <li>Exact dates, and whether we aim for or avoid the Takayama festival</li>
-    <li>10 or 11 days (the plan shows what to cut for 10)</li>
+    <li><b>Which itinerary?</b> The biggest fork is whether to include Kyoto (with Miyazu) or skip it for quieter regions up north or in the Alps.</li>
+    <li>Exact dates. Kamikōchi needs late April; Sendai is best mid-April; and decide whether to aim for or avoid the Takayama festival (April 14–15).</li>
     <li>Food restrictions, or anything people would hate to miss</li>
   </ul>
 </main>
@@ -111,7 +113,5 @@
 <footer class="site">
   <div class="wrap">Family trip planning site · Draft itinerary. Check prices, hours and dates before booking.</div>
 </footer>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="js/route-map.js"></script>
 </body>
 </html>
