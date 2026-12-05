@@ -179,6 +179,16 @@
   "title": "Kurama-dera",
   "w": 960
  },
+ "magome": {
+  "artist": "Chensiyuan",
+  "file": "1_magome_juku_2024.jpg",
+  "h": 667,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:1_magome_juku_2024.jpg",
+  "title": "Magome-juku",
+  "w": 960
+ },
  "matsumoto": {
   "artist": "Lightning toothed whale (稲妻ノ歯鯨)\n\n This photo was taken with Canon EOS 500D",
   "file": "Matsumoto_Castle_Keep_Tower.jpg",
@@ -227,6 +237,16 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Hida-Takayama_Miyagawa_Morning_Market_(15668520238).jpg",
   "title": "Miyagawa morning market",
+  "w": 960
+ },
+ "myojin": {
+  "artist": "663highland",
+  "file": "150920 Myojin-ike Kamikochi Japan06n.jpg",
+  "h": 640,
+  "license": "CC BY 2.5",
+  "license_url": "https://creativecommons.org/licenses/by/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:150920_Myojin-ike_Kamikochi_Japan06n.jpg",
+  "title": "Myōjin Pond, Kamikōchi",
   "w": 960
  },
  "nezu": {
@@ -337,6 +357,16 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Shirakawa-go_(2017-07-22).jpg",
   "title": "Shirakawa-go",
+  "w": 960
+ },
+ "taisho": {
+  "artist": "Namemiso",
+  "file": "Kamikochi Taisho ike stand decayed Tree.jpg",
+  "h": 720,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kamikochi_Taisho_ike_stand_decayed_Tree.jpg",
+  "title": "Taishō Pond, Kamikōchi",
   "w": 960
  },
  "teamlab": {
