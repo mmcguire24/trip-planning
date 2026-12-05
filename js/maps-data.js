@@ -1,29 +1,29 @@
 // Map definitions for each itinerary. Coordinates are approximate and lines roughly follow the rail routes.
 window.TRIP_MAPS = {
 
-  // ---------------------------------------------------------------- Alps, Kyoto & Islands
-  'alps-islands': {
+  // ---------------------------------------------------------------- Alps, Kyoto & the Japan Sea
+  'alps-kyoto': {
     pins: [
-      { n: '1', name: 'Tokyo', ll: [35.681, 139.767], sub: '2 nights + 1 at the end', days: [1, 2, 10, 11], note: 'Start and finish. Fly in and out of Haneda.' },
+      { n: '1', name: 'Tokyo', ll: [35.681, 139.767], sub: '2 nights + 2 at the end', days: [1, 2, 9, 10, 11], note: 'Start and finish. Fly in and out of Haneda.' },
       { n: '2', name: 'Takayama', ll: [36.146, 137.252], sub: '2 nights · ryokan', days: [3, 4], note: 'Sake breweries, morning markets, hot-spring ryokan.' },
-      { n: '3', name: 'Kyoto', ll: [34.985, 135.758], sub: '3 nights', days: [5, 6, 7], note: 'Fushimi Inari, Kinkaku-ji, Kurama–Kibune hike.' },
-      { n: '4', name: 'Miyajima', ll: [34.296, 132.320], sub: '1 night · ryokan', days: [8, 9], note: 'Floating torii, Mt Misen hike.' },
-      { n: '5', name: 'Osaka', ll: [34.666, 135.501], sub: '1 night', days: [9], note: 'Shinsekai, Ura-Namba, Dotonbori.' }
+      { n: '3', name: 'Kyoto', ll: [34.985, 135.758], sub: '4 nights', days: [5, 6, 7, 8], note: 'Fushimi Inari, Kinkaku-ji, Kurama–Kibune hike, day trips to Miyazu and Nara.' }
     ],
     dots: [
       { name: 'Shirakawa-go', ll: [36.257, 136.906], day: 4, note: 'Thatched-roof UNESCO village · bus from Takayama' },
+      { name: 'Kurama & Kibune', ll: [35.117, 135.771], day: 6, note: 'Mountain hike between temple and shrine' },
       { name: 'Amanohashidate (Miyazu)', ll: [35.570, 135.190], day: 7, note: 'Viewpoint and biking the sandbar' },
       { name: 'Ine', ll: [35.676, 135.288], day: 7, note: 'Fishing village of boathouses' },
-      { name: 'Kurama & Kibune', ll: [35.117, 135.771], day: 6, note: 'Mountain hike between temple and shrine' },
-      { name: 'Hiroshima', ll: [34.397, 132.475], day: 8, note: 'Peace Memorial Park & Museum' },
-      { name: 'Nikko (optional)', ll: [36.750, 139.599], kind: 'optional', note: 'Optional swap / add-on day trip' }
+      { name: 'Nara', ll: [34.685, 135.840], day: 8, note: 'Kasuga Taisha, primeval forest, Naramachi' },
+      { name: 'Uji', ll: [34.889, 135.808], day: 8, note: 'Byodo-in and matcha, on the way back from Nara' },
+      { name: 'Nikko (option)', ll: [36.750, 139.599], kind: 'optional', note: 'Day 10 option: Toshogu Shrine and waterfalls' }
     ],
     lines: [
-      { style: 'route', pts: [[35.681, 139.767], [36.701, 137.213], [36.146, 137.252], [35.170, 136.881], [34.985, 135.758], [34.397, 132.475], [34.296, 132.320], [34.397, 132.475], [34.733, 135.500], [34.666, 135.501]] },
-      { style: 'return', pts: [[34.733, 135.500], [35.170, 136.881], [34.975, 138.389], [35.681, 139.767]] },
+      { style: 'route', pts: [[35.681, 139.767], [36.701, 137.213], [36.146, 137.252], [35.170, 136.881], [34.985, 135.758]] },
+      { style: 'return', pts: [[34.985, 135.758], [35.170, 136.881], [34.975, 138.389], [35.681, 139.767]] },
       { style: 'trip', pts: [[36.146, 137.252], [36.257, 136.906]] },
       { style: 'trip', pts: [[34.985, 135.758], [35.570, 135.190], [35.676, 135.288]] },
-      { style: 'trip', pts: [[34.985, 135.758], [35.117, 135.771]] }
+      { style: 'trip', pts: [[34.985, 135.758], [35.117, 135.771]] },
+      { style: 'trip', pts: [[34.985, 135.758], [34.685, 135.840], [34.889, 135.808], [34.985, 135.758]] }
     ]
   },
 

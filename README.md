@@ -5,7 +5,7 @@ A small static site (plain HTML/CSS, no build step) planning a family trip to Ja
 | Page | What it is |
 | --- | --- |
 | `index.html` | Overview: the three itineraries, what's decided and what's open |
-| `itineraries/alps-islands-11.html` | Alps, Kyoto & Islands: Tokyo, Takayama, Kyoto (+ Miyazu), Miyajima, Osaka |
+| `itineraries/alps-kyoto-11.html` | Alps, Kyoto & the Japan Sea: Tokyo, Takayama, Kyoto (+ Miyazu, Nara & Uji), Tokyo |
 | `itineraries/tokyo-sendai-10.html` | Tokyo, Sendai & Yamagata: Matsushima, Yamadera, Ginzan Onsen |
 | `itineraries/alps-villages-10.html` | Alps & Kiso Valley: Matsumoto, Kamikōchi, Magome, Tsumago |
 | `village-options.html` | Four quieter village regions compared |
