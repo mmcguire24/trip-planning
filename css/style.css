@@ -19,7 +19,6 @@
   /* one accent: torii vermilion, darkened for text contrast */
   --accent: #b23a0e;
   --accent-ink: #9c330c;
-  --moss: #4d7c4a;
   --radius: 14px;
   --max: 1000px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -99,8 +98,6 @@ strong, b { font-weight: 600; }
   display: inline-flex; align-items: center; gap: 6px; font-size: .8125rem; font-weight: 500; line-height: 20px;
   padding: 0 8px; border-radius: 6px; background: var(--raised); color: var(--ink-2); margin: 0 4px 4px 0; vertical-align: 1px;
 }
-.pill.green { background: transparent; padding: 0; color: var(--moss); }
-.pill.green::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--moss); }
 .pill.sakura, .pill.blue { background: var(--raised); color: var(--ink-2); }
 
 /* ---------- notes ---------- */
