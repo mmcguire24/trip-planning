@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  <meta name="robots" content="noindex">
+  <title>Standout stays · Japan 2027</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="preview-bar"><div class="wrap"><span>Design preview. The live site is unchanged</span><a href="../stays.html">Live version of this page</a></div></div>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./">Japan <span>2027</span></a>
+    <nav class="main">
+      <a href="./">Overview</a>
+      <a class="lead" href="itineraries/alps-kyoto-11.html">Alps &amp; Kyoto</a>
+      <a href="itineraries/tokyo-sendai-10.html">Tokyo &amp; Sendai</a>
+      <a href="itineraries/alps-villages-10.html">Alps &amp; Kiso villages</a>
+      <a href="village-options.html">Village options</a>
+      <a href="stays.html" aria-current="page">Stays</a>
+      <a href="planning.html">Planning</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Research · nothing booked</div>
+    <h1>Standout stays</h1>
+    <p class="lede">Ryokan, townhouses and small inns worth a look for each stop, with what we found on price and the catches. Tick <b>Shortlist</b> on the ones you like; ticks are saved in your own browser only.</p>
+    <p style="color:var(--muted);font-size:.9rem;margin:6px 0 0">Prices are rough, from booking sites in December 2026, and often unclear about per person vs per room. Ryokan usually price <b>per person, with dinner and breakfast</b>, and onsen towns add a bathing tax of about ¥150 per person per night. Check real rates with our dates on IKYU or each inn's own site. Rough conversion: ¥150 ≈ $1.</p>
+    <p style="margin:12px 0 0"><a href="#takayama">Takayama</a> · <a href="#okuhida">Okuhida hot-spring villages</a> · <a href="#kyoto">Kyoto</a> · <a href="#japansea">Miyazu, Amanohashidate &amp; Ine</a> · <a href="#tokyo">Tokyo</a> · <a href="#nagano">Matsumoto, Kiso Valley &amp; Shirahone</a> · <a href="#orix">ORIX hotels that fit a route</a></p>
+  </section>
+
+  <div class="map-box">
+    <div data-map="stays" role="img" aria-label="Map of the stays, colored by region"></div>
+    <div class="map-legend"><span><i class="lg-pin" style="background:#c2410c"></i>1 · Takayama</span><span><i class="lg-pin" style="background:#9a3412"></i>2 · Okuhida hot-spring villages</span><span><i class="lg-pin" style="background:#7c3aed"></i>3 · Kyoto</span><span><i class="lg-pin" style="background:#0e7490"></i>4 · Miyazu, Amanohashidate &amp; Ine</span><span><i class="lg-pin" style="background:#1e40af"></i>5 · Tokyo</span><span><i class="lg-pin" style="background:#166534"></i>6 · Matsumoto, Kiso Valley &amp; Shirahone</span><span><i class="lg-pin" style="background:#6b7280"></i>7 · ORIX hotels that fit a route</span></div>
+  </div>
+  <p style="color:var(--muted);font-size:.85rem;margin:4px 0 0">Pin positions are approximate. Click a pin to jump to its details.</p>
+
+  <div class="shortlist-box note" id="my-shortlist" hidden>
+    <strong>My shortlist</strong>
+    <ul></ul>
+  </div>
+
+  <div class="section-city" id="takayama"><h2><span class="lg-pin" style="background:#c2410c">1</span> Takayama</h2><span class="stay">Alps &amp; Kyoto, Days 3–4</span></div>
+  <p>The plan has 2 nights here. These are in or near town, about 15 minutes from the old streets.</p>
+  <div class="grid">
+    <article class="card stay-card" id="s-iiyama">
+      <label class="shortlist"><input type="checkbox" id="sl-iiyama"> Shortlist</label>
+      <h3>Hanaougi Bettei Iiyama</h3>
+      <div class="meta">Boutique onsen ryokan · 15 rooms · adults only</div>
+      <p>The more intimate of the two Hanaougi inns. Rooms with private open-air hot-spring baths, and kaiseki in a private dining room where you watch the chef. There is a five-dish Hida beef plan.</p>
+      <p class="price"><b>Price:</b> From about ¥25,000 per person per night with dinner and breakfast (IKYU shows about ¥49,000 for two). Rooms with an open-air bath roughly ¥35,000–50,000+ per person.</p>
+      <p class="watch"><b>Watch out:</b> Adults only. Prices on booking sites are inconsistent (per room vs per person), so check on IKYU with dates.</p>
+      <p class="links"><a href="https://www.ikyu.com/en-us/00001212/" target="_blank" rel="noopener">IKYU (English plans)</a> · <a href="https://www.japanryokanguide.com/en/ryokans/takayama-iiyama" target="_blank" rel="noopener">Japan Ryokan Guide</a> · <a href="https://scottdunn.com/japan/hotels/hanaougi-bettei-iiyama" target="_blank" rel="noopener">Scott Dunn</a></p>
+    </article>
+    <article class="card stay-card" id="s-hanaougi">
+      <label class="shortlist"><input type="checkbox" id="sl-hanaougi"> Shortlist</label>
+      <h3>Hidatei Hanaougi</h3>
+      <div class="meta">Onsen ryokan · English-speaking staff</div>
+      <p>Bigger sister to Iiyama. Private outdoor bath rooms as well as public baths, and Hida beef kaiseki that reviewers rave about (shabu-shabu especially).</p>
+      <p class="price"><b>Price:</b> Standard room from about ¥27,000 per person (IKYU shows about ¥54,000 for two). Open-air bath rooms from about ¥43,000 per person (japan-guide). Top Hida beef plans ¥75,000+ per person.</p>
+      <p class="watch"><b>Watch out:</b> A few reviews call the food average. Prices spike for the April 14–15 festival.</p>
+      <p class="links"><a href="https://www.ikyu.com/en-us/00001196/" target="_blank" rel="noopener">IKYU (English plans)</a> · <a href="https://www.gifu-onsen.jp/en/oyado/hida/hidatakayama/hanaougi" target="_blank" rel="noopener">Gifu Onsen guide</a> · <a href="https://www.tripadvisor.com/Hotel_Review-g298113-d1088636-Reviews-or30-Hidatei_Hanaougi-Takayama_Gifu_Prefecture_Tokai_Chubu.html" target="_blank" rel="noopener">Tripadvisor reviews</a></p>
+    </article>
+    <article class="card stay-card" id="s-machiyatakayama">
+      <label class="shortlist"><input type="checkbox" id="sl-machiyatakayama"> Shortlist</label>
+      <h3>The Machiya Hotel Takayama</h3>
+      <div class="meta">Restored townhouse hotel · 14 rooms + a private house</div>
+      <p>In a renovated merchant house near the old town, with tatami or Western rooms. Also has a separate restored two-storey machiya rented to one group a night, which could be ours.</p>
+      <p class="price"><b>Price:</b> No reliable price found.</p>
+      <p class="watch"><b>Watch out:</b> Small and books up fast (guest rating about 9.6). Check how many the private house sleeps. Not an onsen ryokan.</p>
+      <p class="links"><a href="https://www.machiya-inn-japan.com/takayama/mh-takayama/" target="_blank" rel="noopener">Official site</a> · <a href="https://thehotelguru.com/hotel/the-machiya-hotel-takayama" target="_blank" rel="noopener">The Hotel Guru</a></p>
+    </article>
+    <article class="card stay-card" id="s-murayama">
+      <label class="shortlist"><input type="checkbox" id="sl-murayama"> Shortlist</label>
+      <h3>Ryokan Murayama</h3>
+      <div class="meta">Value onsen ryokan</div>
+      <p>A step down in price that still includes free use of a private bath and Hida beef shabu-shabu, with private dining on weekdays.</p>
+      <p class="price"><b>Price:</b> Lower than the Hanaougi inns; check dates.</p>
+      <p class="watch"><b>Watch out:</b> Less of a "standout" stay.</p>
+      <p class="links"><a href="https://www.ikyu.com/en-us/00905716/" target="_blank" rel="noopener">IKYU</a></p>
+    </article>
+    <article class="card stay-card" id="s-iori">
+      <label class="shortlist"><input type="checkbox" id="sl-iori"> Shortlist</label>
+      <h3>iori ichinomachi (Hida Furukawa)</h3>
+      <div class="meta">Restored townhouses in a canal town</div>
+      <p>Quiet machiya stays in Hida Furukawa, a sake-brewery canal town 15 minutes by train from Takayama and much less touristy.</p>
+      <p class="price"><b>Price:</b> No reliable price found.</p>
+      <p class="watch"><b>Watch out:</b> Means a short train ride into Takayama each day.</p>
+      <p class="links"><a href="https://scottdunn.com/japan/hotels/iori-ichinomachi" target="_blank" rel="noopener">Scott Dunn</a></p>
+    </article>
+  </div>
+  <div class="section-city" id="okuhida"><h2><span class="lg-pin" style="background:#9a3412">2</span> Okuhida hot-spring villages</h2><span class="stay">Option for Alps &amp; Kyoto, Day 3 or 4</span></div>
+  <p>Small family inns about 1 hr by bus from Takayama, below the Northern Alps peaks. One way to use them: swap one Takayama night for a mountain night and ride the Shin-Hotaka Ropeway.</p>
+  <div class="grid">
+    <article class="card stay-card" id="s-yukimurasaki">
+      <label class="shortlist"><input type="checkbox" id="sl-yukimurasaki"> Shortlist</label>
+      <h3>Yukimurasaki</h3>
+      <div class="meta">14 rooms, each with its own open-air bath</div>
+      <p>In the Shin-Hotaka area near the ropeway. Every room has an en-suite open-air bath, and it is probably the nicest of the small Okuhida inns.</p>
+      <p class="price"><b>Price:</b> No reliable price found.</p>
+      <p class="watch"><b>Watch out:</b> About 1 hr by bus from Takayama. Check that the ropeway is running on our dates.</p>
+      <p class="links"><a href="http://www.yukimurasaki.com/lg_en/" target="_blank" rel="noopener">Official site</a></p>
+    </article>
+    <article class="card stay-card" id="s-hisui">
+      <label class="shortlist"><input type="checkbox" id="sl-hisui"> Shortlist</label>
+      <h3>Onyado Hisui (Fukuji Onsen)</h3>
+      <div class="meta">Traditional ryokan with private bathhouses</div>
+      <p>Separate men's and women's open-air baths, detached private bathhouses, and Hida beef dinners.</p>
+      <p class="price"><b>Price:</b> No reliable price found.</p>
+      <p class="watch"><b>Watch out:</b> Also has a mixed open-air bath; the private bathhouses avoid that.</p>
+      <p class="links"><a href="https://japanese-onsen.com/ryokans/onyado-hisui/" target="_blank" rel="noopener">Japanese Onsen guide</a></p>
+    </article>
+    <article class="card stay-card" id="s-gizan">
+      <label class="shortlist"><input type="checkbox" id="sl-gizan"> Shortlist</label>
+      <h3>Ryokan Gizan (Shin-Hirayu)</h3>
+      <div class="meta">Small inn · 4 private outdoor baths</div>
+      <p>Four private open-air baths you can use without booking, open 3 pm to 9 am.</p>
+      <p class="price"><b>Price:</b> No reliable price found.</p>
+      <p class="links"><a href="https://shinhirayu-gizan.com/en/" target="_blank" rel="noopener">Official site</a></p>
+    </article>
+    <article class="card stay-card" id="s-nakaodaira">
+      <label class="shortlist"><input type="checkbox" id="sl-nakaodaira"> Shortlist</label>
+      <h3>Private Bath Inn Nakaodaira</h3>
+      <div class="meta">6 rooms · 6 private baths</div>
+      <p>Tiny: six rooms and six private onsen baths open around the clock. With three rooms we would be half the inn.</p>
+      <p class="price"><b>Price:</b> No reliable price found.</p>
+      <p class="links"><a href="https://www.ikyu.com/en-us/onsen/210010/si1d/" target="_blank" rel="noopener">Okuhida ryokan list (IKYU)</a></p>
+    </article>
+  </div>
+  <div class="section-city" id="kyoto"><h2><span class="lg-pin" style="background:#7c3aed">3</span> Kyoto</h2><span class="stay">Alps &amp; Kyoto, Days 5–8</span></div>
+  <p>4 nights on the plan. A whole machiya townhouse keeps the six of us together; the ryokan are one-night splurges.</p>
+  <div class="grid">
+    <article class="card stay-card" id="s-machiyakyoto">
+      <label class="shortlist"><input type="checkbox" id="sl-machiyakyoto"> Shortlist</label>
+      <h3>Whole machiya townhouse for 6</h3>
+      <div class="meta">Private rental · 3 bedrooms</div>
+      <p>A restored wooden townhouse with a small garden, shared by all six of us for 4 nights. Two that fit: Gojo Samurai Machiya (3 bedrooms, walk to Kawaramachi) and Takeya Bekkan (3 bedrooms, 2 baths, hot tub, near Nijo Castle).</p>
+      <p class="price"><b>Price:</b> Takeya Bekkan was listed from about A$768 a night (April 2026). Kyoto adds an accommodation tax at check-in.</p>
+      <p class="watch"><b>Watch out:</b> Some listings count floor cushions as beds; check the bed setup. Check the location too.</p>
+      <p class="links"><a href="https://www.airbnb.co.uk/rooms/5365947" target="_blank" rel="noopener">Gojo Samurai Machiya</a> · <a href="https://www.vrbo.com/en-gb/p20135686" target="_blank" rel="noopener">Machiya listings sleeping 6 (Vrbo)</a></p>
+    </article>
+    <article class="card stay-card" id="s-hoshinoyakyoto">
+      <label class="shortlist"><input type="checkbox" id="sl-hoshinoyakyoto"> Shortlist</label>
+      <h3>Hoshinoya Kyoto</h3>
+      <div class="meta">25-room riverside ryokan · arrive by boat</div>
+      <p>A 15-minute private wooden boat ride up the river from Arashiyama to a secluded inn. A one-night splurge.</p>
+      <p class="price"><b>Price:</b> Expensive; check dates.</p>
+      <p class="watch"><b>Watch out:</b> In floods they take you by van instead. Rooms are for 2–3, so 3 rooms.</p>
+      <p class="links"><a href="https://hoshinoresorts.com/en/hotels/hoshinoyakyoto/" target="_blank" rel="noopener">Official site</a> · <a href="https://insidekyoto.com/hoshinoya-kyoto-arashiyama" target="_blank" rel="noopener">Inside Kyoto review</a></p>
+    </article>
+    <article class="card stay-card" id="s-tawaraya">
+      <label class="shortlist"><input type="checkbox" id="sl-tawaraya"> Shortlist</label>
+      <h3>Tawaraya or Hiiragiya</h3>
+      <div class="meta">Historic ryokan, across the street from each other</div>
+      <p>Regularly ranked the best ryokan in Kyoto. Tawaraya dates to the early 1700s and is still run by the founding family; its rooms open onto private moss gardens. Hiiragiya (1818) is polished and at home with foreign guests.</p>
+      <p class="price"><b>Price:</b> Very expensive.</p>
+      <p class="watch"><b>Watch out:</b> Tiny and hard to get for 3 rooms at once. Best as a single night.</p>
+      <p class="links"><a href="https://www.insidekyoto.com/best-high-end-ryokan-in-kyoto" target="_blank" rel="noopener">Inside Kyoto: best high-end ryokan</a></p>
+    </article>
+  </div>
+  <div class="section-city" id="japansea"><h2><span class="lg-pin" style="background:#0e7490">4</span> Miyazu, Amanohashidate &amp; Ine</h2><span class="stay">Option for Alps &amp; Kyoto, Day 7</span></div>
+  <p>Only if the Miyazu day trip becomes an overnight (see Variations on the plan). Ine is about 40 minutes from Amanohashidate by car or bus.</p>
+  <div class="grid">
+    <article class="card stay-card" id="s-tatsuki">
+      <label class="shortlist"><input type="checkbox" id="sl-tatsuki"> Shortlist</label>
+      <h3>Funaya Tatsuki (Ine)</h3>
+      <div class="meta">Whole boathouse over the water · up to 6</div>
+      <p>A fishing boathouse rented privately for up to 6 guests, which fits the group exactly. Wake up on Ine Bay.</p>
+      <p class="price"><b>Price:</b> Check on the booking page.</p>
+      <p class="watch"><b>Watch out:</b> Remote: about 40 minutes beyond Amanohashidate. Ine's inns often book 3 months out.</p>
+      <p class="links"><a href="https://reserve.489ban.net/client/funaya-tatsuki/4/detail/1248845" target="_blank" rel="noopener">Booking page</a> · <a href="https://www.ine-kankou.jp/e_inn/kagiya" target="_blank" rel="noopener">All Ine boathouse inns</a></p>
+    </article>
+    <article class="card stay-card" id="s-monjusou">
+      <label class="shortlist"><input type="checkbox" id="sl-monjusou"> Shortlist</label>
+      <h3>Monjusou</h3>
+      <div class="meta">Onsen inn founded in 1690</div>
+      <p>A 3-minute walk from Amanohashidate Station, next to the sandbar. Some rooms have private open-air baths.</p>
+      <p class="price"><b>Price:</b> From about ¥33,000 per person per night (booking site).</p>
+      <p class="links"><a href="https://travel.rakuten.com/usa/en-us/hotel_info_item/cnt_japan/sub_kyoto/cty_miyazu_city/10123456795760/" target="_blank" rel="noopener">Rakuten Travel</a></p>
+    </article>
+    <article class="card stay-card" id="s-genmyoan">
+      <label class="shortlist"><input type="checkbox" id="sl-genmyoan"> Shortlist</label>
+      <h3>Genmyoan</h3>
+      <div class="meta">Hilltop ryokan with sandbar views</div>
+      <p>Most rooms look down over Amanohashidate.</p>
+      <p class="price"><b>Price:</b> Listings range from about ¥20,000 to ¥50,000 per person.</p>
+      <p class="watch"><b>Watch out:</b> One reviewer found the meals not worth the price.</p>
+      <p class="links"><a href="https://www.travelocity.com/Miyazu-Hotels-Genmyoan.h4100205.Hotel-Information" target="_blank" rel="noopener">Travelocity</a> · <a href="https://wanderlog.com/place/details/3064126" target="_blank" rel="noopener">Wanderlog</a></p>
+    </article>
+  </div>
+  <div class="section-city" id="tokyo"><h2><span class="lg-pin" style="background:#1e40af">5</span> Tokyo</h2><span class="stay">All plans, last nights</span></div>
+  <p>The final nights on any plan.</p>
+  <div class="grid">
+    <article class="card stay-card" id="s-hoshinoyatokyo">
+      <label class="shortlist"><input type="checkbox" id="sl-hoshinoyatokyo"> Shortlist</label>
+      <h3>Hoshinoya Tokyo</h3>
+      <div class="meta">Ryokan in a tower · rooftop onsen</div>
+      <p>A ryokan in Otemachi with a hot-spring bath open to the sky on the roof. Each floor has 6 rooms and a shared lounge, so 3 rooms on one floor would feel like our own inn.</p>
+      <p class="price"><b>Price:</b> Expensive; check dates.</p>
+      <p class="watch"><b>Watch out:</b> Rooms hold 1–3 people. Contact the hotel about a group.</p>
+      <p class="links"><a href="https://hoshinoresorts.com/en/hotels/hoshinoyatokyo/" target="_blank" rel="noopener">Official site</a> · <a href="https://www.afar.com/hotels/hoshinoya-tokyo-review" target="_blank" rel="noopener">Afar review</a></p>
+    </article>
+  </div>
+  <div class="section-city" id="nagano"><h2><span class="lg-pin" style="background:#166534">6</span> Matsumoto, Kiso Valley &amp; Shirahone</h2><span class="stay">Alps &amp; Kiso villages</span></div>
+  <p>For the Alps &amp; Kiso villages plan.</p>
+  <div class="grid">
+    <article class="card stay-card" id="s-honbako">
+      <label class="shortlist"><input type="checkbox" id="sl-honbako"> Shortlist</label>
+      <h3>Matsumoto Honbako / Matsumoto Jujo</h3>
+      <div class="meta">Restored 17th-century inn · Asama Onsen</div>
+      <p>Fifteen minutes from Matsumoto. Bookshelves run through the hotel, and every room has its own hot-spring bath and mountain views.</p>
+      <p class="price"><b>Price:</b> No reliable price found.</p>
+      <p class="links"><a href="https://www.marriott.com/en-us/hotels/mmjjj-matsumoto-jujo-a-member-of-design-hotels/overview/" target="_blank" rel="noopener">Matsumoto Jujo (Marriott)</a> · <a href="https://www.walkintoluxury.com/accommodation/matsumoto-honbako" target="_blank" rel="noopener">Matsumoto Honbako</a></p>
+    </article>
+    <article class="card stay-card" id="s-byaku">
+      <label class="shortlist"><input type="checkbox" id="sl-byaku"> Shortlist</label>
+      <h3>BYAKU Narai</h3>
+      <div class="meta">16 rooms in a 1793 sake brewery · Michelin Key</div>
+      <p>On the old Nakasendo road in Narai-juku, with a restaurant, a sake tasting bar and a shared bath. Narai is already a swap option for Magome.</p>
+      <p class="price"><b>Price:</b> One third-party site lists about $870 a night; unconfirmed.</p>
+      <p class="links"><a href="https://guide.michelin.com/en/hotels-stays/narai-juku/byaku-narai-13531" target="_blank" rel="noopener">Michelin Guide</a> · <a href="https://www.ikyu.com/en-us/00002911/" target="_blank" rel="noopener">IKYU</a></p>
+    </article>
+    <article class="card stay-card" id="s-awanoyu">
+      <label class="shortlist"><input type="checkbox" id="sl-awanoyu"> Shortlist</label>
+      <h3>Awanoyu (Shirahone Onsen)</h3>
+      <div class="meta">Mountain inn from 1912 · milky-white hot spring</div>
+      <p>At 1,400 m between Matsumoto and Kamikōchi, famous for milky sulfur water.</p>
+      <p class="price"><b>Price:</b> Listed from about $250 per person per night.</p>
+      <p class="watch"><b>Watch out:</b> Its best-known bath is a large mixed-gender outdoor pool, and guides call it adult-oriented. Check the bath setup before booking with family.</p>
+      <p class="links"><a href="https://www.japanryokanguide.com/en/ryokans/shirahone-awanoyu" target="_blank" rel="noopener">Japan Ryokan Guide</a></p>
+    </article>
+  </div>
+  <div class="section-city" id="orix"><h2><span class="lg-pin" style="background:#6b7280">7</span> ORIX hotels that fit a route</h2><span class="stay">Various</span></div>
+  <p>ORIX Hotels &amp; Resorts properties near our stops.</p>
+  <div class="grid">
+    <article class="card stay-card" id="s-crosskyoto">
+      <label class="shortlist"><input type="checkbox" id="sl-crosskyoto"> Shortlist</label>
+      <h3>CROSS Hotel Kyoto (ORIX)</h3>
+      <div class="meta">City hotel</div>
+      <p>Central Kyoto hotel from ORIX. A nice hotel rather than a standout stay.</p>
+      <p class="price"><b>Price:</b> Check ORIX site.</p>
+      <p class="links"><a href="https://www.orixhotelsandresorts.com/en/" target="_blank" rel="noopener">ORIX Hotels &amp; Resorts</a></p>
+    </article>
+    <article class="card stay-card" id="s-toho">
+      <label class="shortlist"><input type="checkbox" id="sl-toho"> Shortlist</label>
+      <h3>Onyado Toho, Aizu Higashiyama Onsen (ORIX)</h3>
+      <div class="meta">Onsen ryokan</div>
+      <p>Fits village option 3 (Aizu &amp; Ouchi-juku). Outdoor hot spring with views and a buffet of local dishes.</p>
+      <p class="price"><b>Price:</b> Check ORIX site.</p>
+      <p class="links"><a href="https://www.orixhotelsandresorts.com/en/" target="_blank" rel="noopener">ORIX Hotels &amp; Resorts</a></p>
+    </article>
+    <article class="card stay-card" id="s-yamanoha">
+      <label class="shortlist"><input type="checkbox" id="sl-yamanoha"> Shortlist</label>
+      <h3>Yamanoha, Unazuki Onsen (ORIX)</h3>
+      <div class="meta">Onsen ryokan in the Kurobe Gorge</div>
+      <p>Could be added to village option 1 (Hokuriku), since Toyama is on the way.</p>
+      <p class="price"><b>Price:</b> Check ORIX site.</p>
+      <p class="links"><a href="https://www.orixhotelsandresorts.com/en/" target="_blank" rel="noopener">ORIX Hotels &amp; Resorts</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">Research notes, not recommendations from the inns. Confirm prices, rooms for 6 and dates before booking. · <a href="planning.html">Booking timeline →</a></div>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="../js/maps-data.js"></script>
+<script src="../js/route-map.js"></script>
+<script src="../js/shortlist.js"></script>
+</body>
+</html>
