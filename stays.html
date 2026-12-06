@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
   <title>Standout stays · Japan 2027</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="css/style.css">
@@ -10,10 +13,10 @@
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="./">Japan <span>2027</span> 🌸</a>
+    <a class="brand" href="./">Japan <span>2027</span></a>
     <nav class="main">
       <a href="./">Overview</a>
-      <a href="itineraries/alps-kyoto-11.html">★ Alps &amp; Kyoto</a>
+      <a class="lead" href="itineraries/alps-kyoto-11.html" title="Lead plan">Alps &amp; Kyoto</a>
       <a href="itineraries/tokyo-sendai-10.html">Tokyo &amp; Sendai</a>
       <a href="itineraries/alps-villages-10.html">Alps &amp; Kiso villages</a>
       <a href="village-options.html">Village options</a>
@@ -34,7 +37,7 @@
 
   <div class="map-box">
     <div data-map="stays" role="img" aria-label="Map of the stays, colored by region"></div>
-    <div class="map-legend"><span><i class="lg-pin" style="background:#c2410c"></i>1 · Takayama</span><span><i class="lg-pin" style="background:#9a3412"></i>2 · Okuhida hot-spring villages</span><span><i class="lg-pin" style="background:#7c3aed"></i>3 · Kyoto</span><span><i class="lg-pin" style="background:#0e7490"></i>4 · Miyazu, Amanohashidate &amp; Ine</span><span><i class="lg-pin" style="background:#1e40af"></i>5 · Tokyo</span><span><i class="lg-pin" style="background:#166534"></i>6 · Matsumoto, Kiso Valley &amp; Shirahone</span><span><i class="lg-pin" style="background:#6b7280"></i>7 · ORIX hotels that fit a route</span></div>
+    <div class="map-legend"><span><i class="lg-pin" style="background:#b23a0e"></i>1 · Takayama</span><span><i class="lg-pin" style="background:#9a3412"></i>2 · Okuhida hot-spring villages</span><span><i class="lg-pin" style="background:#a16207"></i>3 · Kyoto</span><span><i class="lg-pin" style="background:#0e7490"></i>4 · Miyazu, Amanohashidate &amp; Ine</span><span><i class="lg-pin" style="background:#1e40af"></i>5 · Tokyo</span><span><i class="lg-pin" style="background:#166534"></i>6 · Matsumoto, Kiso Valley &amp; Shirahone</span><span><i class="lg-pin" style="background:#6b7280"></i>7 · ORIX hotels that fit a route</span></div>
   </div>
   <p style="color:var(--muted);font-size:.85rem;margin:4px 0 0">Pin positions are approximate. Click a pin to jump to its details.</p>
 
@@ -43,8 +46,8 @@
     <ul></ul>
   </div>
 
-  <div class="section-city" id="takayama"><h2><span class="lg-pin" style="background:#c2410c">1</span> Takayama</h2><span class="stay">★ Alps &amp; Kyoto, Days 3–4</span></div>
-  <p>The ★ plan has 2 nights here. These are in or near town, about 15 minutes from the old streets.</p>
+  <div class="section-city" id="takayama"><h2><span class="lg-pin" style="background:#b23a0e">1</span> Takayama</h2><span class="stay">Alps &amp; Kyoto, Days 3–4</span></div>
+  <p>The lead plan has 2 nights here. These are in or near town, about 15 minutes from the old streets.</p>
   <div class="grid">
     <article class="card stay-card" id="s-iiyama">
       <label class="shortlist"><input type="checkbox" id="sl-iiyama"> Shortlist</label>
@@ -92,7 +95,7 @@
       <p class="links"><a href="https://scottdunn.com/japan/hotels/iori-ichinomachi" target="_blank" rel="noopener">Scott Dunn</a></p>
     </article>
   </div>
-  <div class="section-city" id="okuhida"><h2><span class="lg-pin" style="background:#9a3412">2</span> Okuhida hot-spring villages</h2><span class="stay">Option for ★ Alps &amp; Kyoto, Day 3 or 4</span></div>
+  <div class="section-city" id="okuhida"><h2><span class="lg-pin" style="background:#9a3412">2</span> Okuhida hot-spring villages</h2><span class="stay">Option for Alps &amp; Kyoto, Day 3 or 4</span></div>
   <p>Small family inns about 1 hr by bus from Takayama, below the Northern Alps peaks. One way to use them: swap one Takayama night for a mountain night and ride the Shin-Hotaka Ropeway.</p>
   <div class="grid">
     <article class="card stay-card" id="s-yukimurasaki">
@@ -130,8 +133,8 @@
       <p class="links"><a href="https://www.ikyu.com/en-us/onsen/210010/si1d/" target="_blank" rel="noopener">Okuhida ryokan list (IKYU)</a></p>
     </article>
   </div>
-  <div class="section-city" id="kyoto"><h2><span class="lg-pin" style="background:#7c3aed">3</span> Kyoto</h2><span class="stay">★ Alps &amp; Kyoto, Days 5–8</span></div>
-  <p>4 nights on the ★ plan. A whole machiya townhouse keeps the six of us together; the ryokan are one-night splurges.</p>
+  <div class="section-city" id="kyoto"><h2><span class="lg-pin" style="background:#a16207">3</span> Kyoto</h2><span class="stay">Alps &amp; Kyoto, Days 5–8</span></div>
+  <p>4 nights on the lead plan. A whole machiya townhouse keeps the six of us together; the ryokan are one-night splurges.</p>
   <div class="grid">
     <article class="card stay-card" id="s-machiyakyoto">
       <label class="shortlist"><input type="checkbox" id="sl-machiyakyoto"> Shortlist</label>
@@ -161,8 +164,8 @@
       <p class="links"><a href="https://www.insidekyoto.com/best-high-end-ryokan-in-kyoto" target="_blank" rel="noopener">Inside Kyoto: best high-end ryokan</a></p>
     </article>
   </div>
-  <div class="section-city" id="japansea"><h2><span class="lg-pin" style="background:#0e7490">4</span> Miyazu, Amanohashidate &amp; Ine</h2><span class="stay">Option for ★ Alps &amp; Kyoto, Day 7</span></div>
-  <p>Only if the Miyazu day trip becomes an overnight (see Variations on the ★ plan). Ine is about 40 minutes from Amanohashidate by car or bus.</p>
+  <div class="section-city" id="japansea"><h2><span class="lg-pin" style="background:#0e7490">4</span> Miyazu, Amanohashidate &amp; Ine</h2><span class="stay">Option for Alps &amp; Kyoto, Day 7</span></div>
+  <p>Only if the Miyazu day trip becomes an overnight (see Variations on the lead plan). Ine is about 40 minutes from Amanohashidate by car or bus.</p>
   <div class="grid">
     <article class="card stay-card" id="s-tatsuki">
       <label class="shortlist"><input type="checkbox" id="sl-tatsuki"> Shortlist</label>

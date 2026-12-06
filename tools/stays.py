@@ -8,10 +8,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # region id, title, intro, color, plan fit
 REGIONS = [
- ('takayama', 'Takayama', 'The ★ plan has 2 nights here. These are in or near town, about 15 minutes from the old streets.', '#c2410c', '★ Alps &amp; Kyoto, Days 3–4'),
- ('okuhida', 'Okuhida hot-spring villages', 'Small family inns about 1 hr by bus from Takayama, below the Northern Alps peaks. One way to use them: swap one Takayama night for a mountain night and ride the Shin-Hotaka Ropeway.', '#9a3412', 'Option for ★ Alps &amp; Kyoto, Day 3 or 4'),
- ('kyoto', 'Kyoto', '4 nights on the ★ plan. A whole machiya townhouse keeps the six of us together; the ryokan are one-night splurges.', '#7c3aed', '★ Alps &amp; Kyoto, Days 5–8'),
- ('japansea', 'Miyazu, Amanohashidate &amp; Ine', 'Only if the Miyazu day trip becomes an overnight (see Variations on the ★ plan). Ine is about 40 minutes from Amanohashidate by car or bus.', '#0e7490', 'Option for ★ Alps &amp; Kyoto, Day 7'),
+ ('takayama', 'Takayama', 'The lead plan has 2 nights here. These are in or near town, about 15 minutes from the old streets.', '#b23a0e', 'Alps &amp; Kyoto, Days 3–4'),
+ ('okuhida', 'Okuhida hot-spring villages', 'Small family inns about 1 hr by bus from Takayama, below the Northern Alps peaks. One way to use them: swap one Takayama night for a mountain night and ride the Shin-Hotaka Ropeway.', '#9a3412', 'Option for Alps &amp; Kyoto, Day 3 or 4'),
+ ('kyoto', 'Kyoto', '4 nights on the lead plan. A whole machiya townhouse keeps the six of us together; the ryokan are one-night splurges.', '#a16207', 'Alps &amp; Kyoto, Days 5–8'),
+ ('japansea', 'Miyazu, Amanohashidate &amp; Ine', 'Only if the Miyazu day trip becomes an overnight (see Variations on the lead plan). Ine is about 40 minutes from Amanohashidate by car or bus.', '#0e7490', 'Option for Alps &amp; Kyoto, Day 7'),
  ('tokyo', 'Tokyo', 'The final nights on any plan.', '#1e40af', 'All plans, last nights'),
  ('nagano', 'Matsumoto, Kiso Valley &amp; Shirahone', 'For the Alps &amp; Kiso villages plan.', '#166534', 'Alps &amp; Kiso villages'),
  ('orix', 'ORIX hotels that fit a route', 'ORIX Hotels &amp; Resorts properties near our stops.', '#6b7280', 'Various'),
@@ -166,6 +166,9 @@ page = f'''<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
   <title>Standout stays · Japan 2027</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="css/style.css">
@@ -173,10 +176,10 @@ page = f'''<!DOCTYPE html>
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="./">Japan <span>2027</span> 🌸</a>
+    <a class="brand" href="./">Japan <span>2027</span></a>
     <nav class="main">
       <a href="./">Overview</a>
-      <a href="itineraries/alps-kyoto-11.html">★ Alps &amp; Kyoto</a>
+      <a class="lead" href="itineraries/alps-kyoto-11.html" title="Lead plan">Alps &amp; Kyoto</a>
       <a href="itineraries/tokyo-sendai-10.html">Tokyo &amp; Sendai</a>
       <a href="itineraries/alps-villages-10.html">Alps &amp; Kiso villages</a>
       <a href="village-options.html">Village options</a>
