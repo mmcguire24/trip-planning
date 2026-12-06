@@ -69,6 +69,16 @@
   "title": "Godaido, Matsushima",
   "w": 960
  },
+ "gokayama": {
+  "artist": "tsuda",
+  "file": "Ainokura Gassho village",
+  "h": 638,
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "page": "https://www.flickr.com/photos/68701696@N00/328510306",
+  "title": "Ainokura, Gokayama",
+  "w": 960
+ },
  "goldengai": {
   "artist": "urbz",
   "file": "G2_Street_20090626_2.jpg",
@@ -167,6 +177,16 @@
   "license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
   "page": "https://www.flickr.com/photos/40953487@N00/2716273053",
   "title": "Kasuga Taisha lanterns",
+  "w": 960
+ },
+ "kasugayama": {
+  "artist": "moollyem",
+  "file": "kasugayama primeval forest at nara japan. 春日山原始林 奈良",
+  "h": 640,
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://www.flickr.com/photos/43515977@N06/27124288200",
+  "title": "Kasugayama Primeval Forest, Nara",
   "w": 960
  },
  "kawagoe": {
