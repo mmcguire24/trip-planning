@@ -19,6 +19,16 @@
   "title": "Date Masamune statue, Aoba Castle",
   "w": 960
  },
+ "byodoin": {
+  "artist": "jimg944",
+  "file": "DSC21812, Byodoin Temple, Uji City, Japan",
+  "h": 720,
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://www.flickr.com/photos/21203533@N00/2337549931",
+  "title": "Byodo-in Phoenix Hall, Uji",
+  "w": 960
+ },
  "dotonbori": {
   "artist": "Type specimen",
   "file": "Osaka_Dotonbori_Ebisu_Bridge.jpg",
@@ -69,6 +79,26 @@
   "title": "Golden Gai",
   "w": 960
  },
+ "gyutan": {
+  "artist": "shibainu",
+  "file": "仙台駅の中にあるお店で牛タン",
+  "h": 720,
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://www.flickr.com/photos/50576994@N00/13818908",
+  "title": "Gyutan set, Sendai",
+  "w": 960
+ },
+ "hidafurukawa": {
+  "artist": "Asturio Cantabrio",
+  "file": "Hida Furukawa Seto river ac",
+  "h": 638,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=52412636",
+  "title": "Hida Furukawa",
+  "w": 960
+ },
  "ine": {
   "artist": "Sylvestre",
   "file": "Drone_-_Ine_(Kyoto)_vue_du_ciel.jpg",
@@ -87,6 +117,16 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Itsukushima_Shrine_Torii_Gate_(13890465459).jpg",
   "title": "Itsukushima's floating torii",
+  "w": 960
+ },
+ "jimbocho": {
+  "artist": "Rob Ketcherside",
+  "file": "Woonerf street in Jimbocho, Tokyo",
+  "h": 720,
+  "license": "CC BY-NC-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "page": "https://www.flickr.com/photos/29056926@N02/3645255917",
+  "title": "Jimbocho",
   "w": 960
  },
  "kagurazaka": {
@@ -119,6 +159,16 @@
   "title": "Kappabashi Kitchen Town",
   "w": 960
  },
+ "kasuga": {
+  "artist": "Jaime Pérez",
+  "file": "Kasuga taisha lantern walk",
+  "h": 645,
+  "license": "CC BY-NC 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+  "page": "https://www.flickr.com/photos/40953487@N00/2716273053",
+  "title": "Kasuga Taisha lanterns",
+  "w": 960
+ },
  "kawagoe": {
   "artist": "Dandy1022",
   "file": "Kurazukuri Street in Little Edo.jpg",
@@ -127,6 +177,16 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Kurazukuri_Street_in_Little_Edo.jpg",
   "title": "Kawagoe warehouse street",
+  "w": 960
+ },
+ "kenrokuen": {
+  "artist": "Japanexperterna.se",
+  "file": "Kenrokuen",
+  "h": 628,
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "page": "https://www.flickr.com/photos/68532869@N08/14458040658",
+  "title": "Kenroku-en, Kanazawa",
   "w": 960
  },
  "kibune": {
@@ -249,6 +309,36 @@
   "title": "Myōjin Pond, Kamikōchi",
   "w": 960
  },
+ "nakameguro": {
+  "artist": "yuki_september",
+  "file": "Sakura in Nakameguro",
+  "h": 639,
+  "license": "CC BY-NC-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "page": "https://www.flickr.com/photos/25812216@N05/6921321926",
+  "title": "Meguro River, Nakameguro",
+  "w": 960
+ },
+ "nakasendo": {
+  "artist": "Lammietjie",
+  "file": "16beefdf-d7f1-4d9a-a01a-6d3082b1f378",
+  "h": 640,
+  "license": "CC BY-NC 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+  "page": "https://www.flickr.com/photos/7436477@N06/15651215389",
+  "title": "Nakasendo trail, Magome to Tsumago",
+  "w": 960
+ },
+ "naramachi": {
+  "artist": "rockriver",
+  "file": "Naramachi, Nara",
+  "h": 720,
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://www.flickr.com/photos/20247775@N02/2044960443",
+  "title": "Naramachi, Nara",
+  "w": 960
+ },
  "nezu": {
   "artist": "Wiiii",
   "file": "Nezu_Shrine_2010.jpg",
@@ -279,6 +369,16 @@
   "title": "Miyako Odori",
   "w": 960
  },
+ "ouchijuku": {
+  "artist": "This-is-Fukushima",
+  "file": "Ouchi Juku in Fukushima",
+  "h": 720,
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://www.flickr.com/photos/131682702@N04/17923462982",
+  "title": "Ouchi-juku",
+  "w": 960
+ },
  "peacepark": {
   "artist": "Oilstreet",
   "file": "Genbaku_Dome04-r.JPG",
@@ -299,6 +399,16 @@
   "title": "Ryōan-ji rock garden",
   "w": 960
  },
+ "sakebrew": {
+  "artist": "furgaljoe",
+  "file": "Takayama Sake Brewery",
+  "h": 720,
+  "license": "CC BY-NC-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "page": "https://www.flickr.com/photos/14906221@N08/16334953581",
+  "title": "Sake brewery cedar ball, Takayama",
+  "w": 960
+ },
  "sanmachi": {
   "artist": "663highland",
   "file": "260923 Sanmachi Takayama Japan03s3.jpg",
@@ -317,6 +427,16 @@
   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Sensoji_2023.jpg",
   "title": "Senso-ji",
+  "w": 960
+ },
+ "shibu": {
+  "artist": "angela.stengel",
+  "file": "Shibu Onsen old town night walk",
+  "h": 640,
+  "license": "CC BY-NC-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "page": "https://www.flickr.com/photos/12389543@N04/5489047128",
+  "title": "Shibu Onsen at night",
   "w": 960
  },
  "shibuya": {
@@ -359,6 +479,16 @@
   "title": "Shirakawa-go",
   "w": 960
  },
+ "snowmonkey": {
+  "artist": "butterforfilm",
+  "file": "Jigokudani Snow Monkey - bathing",
+  "h": 640,
+  "license": "CC BY-NC 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/2.0/",
+  "page": "https://www.flickr.com/photos/95661440@N00/5576245501",
+  "title": "Jigokudani snow monkeys",
+  "w": 960
+ },
  "taisho": {
   "artist": "Namemiso",
   "file": "Kamikochi Taisho ike stand decayed Tree.jpg",
@@ -387,6 +517,16 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Tsukiji_Outer_Market_2.jpg",
   "title": "Tsukiji Outer Market",
+  "w": 960
+ },
+ "tsumago": {
+  "artist": "adametrnal",
+  "file": "Tsumago",
+  "h": 640,
+  "license": "CC BY-NC-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "page": "https://www.flickr.com/photos/47105685@N00/9614708337",
+  "title": "Tsumago-juku",
   "w": 960
  },
  "yamadera": {
