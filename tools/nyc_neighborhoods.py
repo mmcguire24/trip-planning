@@ -153,21 +153,22 @@ svg{width:100%;height:auto}path{stroke:var(--line);stroke-width:.6;cursor:pointe
 .ctl{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}button{font:inherit;padding:4px 10px;border:1px solid var(--mut);background:transparent;color:var(--fg);border-radius:14px;cursor:pointer}button.on{background:var(--fg);color:var(--bg)}
 aside h2{font-size:15px;margin:14px 0 4px}#info{min-height:120px;padding:10px;border:1px solid var(--none);border-radius:8px}
 .leg{display:flex;gap:14px;color:var(--mut);font-size:13px;margin:4px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-1px}
-ul{margin:4px 0;padding-left:18px}.stat{font-size:28px;font-weight:600}
+ul{margin:4px 0;padding-left:18px}a{color:var(--vis)}.stat{font-size:28px;font-weight:600}
 </style></head><body>
-<header><h1>NYC neighborhoods we've explored</h1><div class="sub">Tap a neighborhood for a few spots we keep going back to. Place names from OpenStreetMap.</div></header>
+<header><h1>NYC neighborhoods we've explored</h1><div class="sub">Tap a neighborhood for a few spots we keep going back to. Place names from OpenStreetMap, linked to Google Maps.</div></header>
 <main><div><div class="ctl" id="ctl"></div><svg id="map" role="img" aria-label="Map of NYC neighborhoods; explored ones are shaded"></svg>
 <div class="leg"><span><i style="background:var(--vis)"></i>explored</span><span><i style="background:var(--none)"></i>not yet</span></div></div>
 <aside><div class="stat" id="stat"></div><div class="sub" id="stat2"></div><h2>Selected</h2><div id="info" class="sub">Tap a neighborhood.</div></aside></main>
 <script>
 const D=__DATA__;const svg=document.getElementById('map');svg.setAttribute('viewBox',`0 0 ${D.w} ${D.h}`);const NS='http://www.w3.org/2000/svg';
 let boro='All';const boros=['All',...new Set(D.hoods.map(h=>h.borough).filter(Boolean))].sort((a,b)=>a=='All'?-1:b=='All'?1:a.localeCompare(b));
+const gm=t=>`https://www.google.com/maps/search/${encodeURIComponent(t.n)}/@${t.lat},${t.lng},18z`;
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 D.hoods.forEach(h=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',h.path);if(h.visited)p.setAttribute('class','v');
  p.onmouseenter=p.onclick=()=>show(h,p);svg.appendChild(p);h.el=p;});
 function show(h,p){document.querySelectorAll('path.sel').forEach(e=>e.classList.remove('sel'));p.classList.add('sel');
  document.getElementById('info').innerHTML=`<b>${esc(h.name)}</b> <span class="sub">${esc(h.borough)}</span><br>`+
- (h.visited?(h.top.length?`<ul>${h.top.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:'Explored'):'Not explored yet');}
+ (h.visited?(h.top.length?`<ul>${h.top.map(t=>`<li><a href="${gm(t)}" target="_blank" rel="noopener">${esc(t.n)}</a></li>`).join('')}</ul>`:'Explored'):'Not explored yet');}
 const c=document.getElementById('ctl');boros.forEach(b=>{const e=document.createElement('button');e.textContent=b;e.className=b==boro?'on':'';
  e.onclick=()=>{boro=b;[...c.children].forEach(x=>x.className=x.textContent==b?'on':'');apply()};c.appendChild(e)});
 function apply(){let n=0,v=0;D.hoods.forEach(h=>{const on=boro=='All'||h.borough==boro;h.el.style.opacity=on?1:.12;if(on){n++;if(h.visited)v++}});

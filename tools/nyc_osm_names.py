@@ -8,7 +8,7 @@ Visits are grouped by Timeline placeId, ranked per neighborhood, then each place
 reverse-geocoded against the OSM POI layer (Nominatim, 1 request/second, results cached in
 private/osm_cache.json so reruns resume). Only businesses/attractions/parks within --max-m metres are kept;
 residences, offices, healthcare, schools, lodging, gyms and anything near home/work are dropped.
-Output maps neighborhood -> up to --top names, with no counts or dates. Still keep it in private/ until reviewed.
+Output maps neighborhood -> up to --top {n, lat, lng} (the business's own OSM position, not your visit), no counts or dates. Still keep it in private/ until reviewed.
 """
 import argparse, collections, json, math, pathlib, re, sys, time, urllib.parse, urllib.request
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -83,7 +83,8 @@ def main():
 
     cache_f = pathlib.Path('private/osm_cache.json'); cache_f.parent.mkdir(exist_ok=True)
     cache = json.loads(cache_f.read_text()) if cache_f.exists() else {}
-    pending = [(k, v) for k, v in todo.items() if k not in cache]
+    # also refresh named entries cached before POI positions were stored (needed for map links)
+    pending = [(k, v) for k, v in todo.items() if k not in cache or (cache[k].get('name') and 'plat' not in cache[k])]
     if a.limit:
         pending = pending[:a.limit]
     print(f'{len(todo)} candidate places, {len(pending)} to look up (~{len(pending)*1.1/60:.0f} min)', flush=True)
@@ -94,7 +95,8 @@ def main():
             with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=30) as resp:
                 j = json.load(resp)
             cache[pid] = dict(name=j.get('name') or None, cat=j.get('category'), typ=j.get('type'),
-                              m=round(hav((lat, lng), (float(j['lat']), float(j['lon'])))) if 'lat' in j else None)
+                              m=round(hav((lat, lng), (float(j['lat']), float(j['lon'])))) if 'lat' in j else None,
+                              plat=round(float(j['lat']), 5) if 'lat' in j else None, plon=round(float(j['lon']), 5) if 'lon' in j else None)
         except Exception as e:                    # network hiccup: leave uncached, retry on next run
             print('lookup failed:', type(e).__name__, flush=True)
         if i % 25 == 0:
@@ -105,13 +107,13 @@ def main():
     hood_names = {h['name'].lower() for h in P}
     out, kept = {}, 0
     for hood, places in per.items():
-        names = []
+        names, seen = [], set()
         for pid, r in sorted(places.items(), key=lambda kv: -kv[1]['n']):
             if pid not in todo:                   # excluded: near home/work, too few visits, or outside the top N
                 continue
             c = cache.get(pid)
-            if c and c['name'] and not NAME_BAD.search(c['name']) and c['name'].lower() not in hood_names and c['m'] is not None and c['m'] <= a.max_m and allowed(c['cat'], c['typ']) and c['name'] not in names:
-                names.append(c['name'])
+            if c and c['name'] and not NAME_BAD.search(c['name']) and c['name'].lower() not in hood_names and c['m'] is not None and c['m'] <= a.max_m and allowed(c['cat'], c['typ']) and c['name'] not in seen and c.get('plat') is not None:
+                seen.add(c['name']); names.append(dict(n=c['name'], lat=c['plat'], lng=c['plon']))
             if len(names) >= a.top:
                 break
         if names:
