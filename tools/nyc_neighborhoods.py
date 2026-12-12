@@ -162,7 +162,7 @@ ul{margin:4px 0;padding-left:18px}a{color:var(--vis)}.stat{font-size:28px;font-w
 <script>
 const D=__DATA__;const svg=document.getElementById('map');svg.setAttribute('viewBox',`0 0 ${D.w} ${D.h}`);const NS='http://www.w3.org/2000/svg';
 let boro='All';const boros=['All',...new Set(D.hoods.map(h=>h.borough).filter(Boolean))].sort((a,b)=>a=='All'?-1:b=='All'?1:a.localeCompare(b));
-const gm=t=>`https://www.google.com/maps/search/${encodeURIComponent(t.n)}/@${t.lat},${t.lng},18z`;
+const gm=t=>`https://www.google.com/maps/search/?api=1&query=${t.lat},${t.lng}&query_place_id=${encodeURIComponent(t.id)}`;
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 D.hoods.forEach(h=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',h.path);if(h.visited)p.setAttribute('class','v');
  p.onmouseenter=p.onclick=()=>show(h,p);svg.appendChild(p);h.el=p;});

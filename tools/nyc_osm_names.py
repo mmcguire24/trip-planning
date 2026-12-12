@@ -8,7 +8,7 @@ Visits are grouped by Timeline placeId, ranked per neighborhood, then each place
 reverse-geocoded against the OSM POI layer (Nominatim, 1 request/second, results cached in
 private/osm_cache.json so reruns resume). Only businesses/attractions/parks within --max-m metres are kept;
 residences, offices, healthcare, schools, lodging, gyms and anything near home/work are dropped.
-Output maps neighborhood -> up to --top {n, lat, lng} (the business's own OSM position, not your visit), no counts or dates. Still keep it in private/ until reviewed.
+Output maps neighborhood -> up to --top {n, id, lat, lng}: the OSM name plus Google's own placeId and recorded location (for Maps links); no counts or dates. Still keep it in private/ until reviewed.
 """
 import argparse, collections, json, math, pathlib, re, sys, time, urllib.parse, urllib.request
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -84,7 +84,7 @@ def main():
     cache_f = pathlib.Path('private/osm_cache.json'); cache_f.parent.mkdir(exist_ok=True)
     cache = json.loads(cache_f.read_text()) if cache_f.exists() else {}
     # also refresh named entries cached before POI positions were stored (needed for map links)
-    pending = [(k, v) for k, v in todo.items() if k not in cache or (cache[k].get('name') and 'plat' not in cache[k])]
+    pending = [(k, v) for k, v in todo.items() if k not in cache]
     if a.limit:
         pending = pending[:a.limit]
     print(f'{len(todo)} candidate places, {len(pending)} to look up (~{len(pending)*1.1/60:.0f} min)', flush=True)
@@ -112,8 +112,9 @@ def main():
             if pid not in todo:                   # excluded: near home/work, too few visits, or outside the top N
                 continue
             c = cache.get(pid)
-            if c and c['name'] and not NAME_BAD.search(c['name']) and c['name'].lower() not in hood_names and c['m'] is not None and c['m'] <= a.max_m and allowed(c['cat'], c['typ']) and c['name'] not in seen and c.get('plat') is not None:
-                seen.add(c['name']); names.append(dict(n=c['name'], lat=c['plat'], lng=c['plon']))
+            if c and c['name'] and not NAME_BAD.search(c['name']) and c['name'].lower() not in hood_names and c['m'] is not None and c['m'] <= a.max_m and allowed(c['cat'], c['typ']) and c['name'] not in seen:
+                pts = per[hood][pid]['pts']          # Google's recorded location for this place
+                seen.add(c['name']); names.append(dict(n=c['name'], id=pid, lat=round(sum(x[0] for x in pts) / len(pts), 5), lng=round(sum(x[1] for x in pts) / len(pts), 5)))
             if len(names) >= a.top:
                 break
         if names:
