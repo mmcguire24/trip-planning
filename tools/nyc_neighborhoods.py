@@ -5,7 +5,8 @@
         --timeline Timeline.json --saved "Saved Places.json" [--reviews Reviews.json] \
         --out private/nyc-neighborhoods.html
 
-Outlines come from a My Maps KMZ (Polygon placemarks; description = borough).
+Outlines come from a My Maps KMZ (Polygon placemarks; description = borough) or, for
+complete official boundaries, an NYC Open Data NTA GeoJSON (any --kmz path ending .geojson).
 Timeline visits (home/work/aliases excluded) and saved/reviewed places are assigned to the
 smallest polygon containing them. Output embeds personal data: keep it in private/.
 """
@@ -72,8 +73,19 @@ def rdp(pts, eps):
     return [q for q, kp in zip(pts, keep) if kp]
 
 
-def load_hoods(kmz):
-    P = polygons(kmz)
+def nta_polygons(path):
+    """Official NYC Neighborhood Tabulation Areas (NYC Open Data, dataset 9nt8-h7nd), GeoJSON."""
+    out = []
+    for f in json.loads(pathlib.Path(path).read_text(encoding='utf8'))['features']:
+        g, pr = f['geometry'], f['properties']
+        polys = g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]
+        rings = [([tuple(c[:2]) for c in poly[0]], [[tuple(c[:2]) for c in h] for h in poly[1:]]) for poly in polys]
+        out.append(dict(name=pr['ntaname'].strip(), full=pr['ntaname'], borough=pr['boroname'].strip(), rings=rings))
+    return out
+
+
+def load_hoods(src):
+    P = nta_polygons(src) if str(src).endswith(('.geojson', '.json')) else polygons(src)
     for p in P:
         p['area'] = sum(area(o) - sum(area(h) for h in hs) for o, hs in p['rings'])
         xs = [x for o, _ in p['rings'] for x, _ in o]; ys = [y for o, _ in p['rings'] for _, y in o]
