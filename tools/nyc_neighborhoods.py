@@ -190,7 +190,7 @@ PUBLIC = r'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta na
 header{padding:16px 20px 4px}h1{margin:0;font-size:20px}.sub{color:var(--mut)}
 main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;padding:8px 20px 24px}
 aside{align-self:start;position:sticky;top:8px}
-@media(max-width:800px){main{grid-template-columns:1fr}aside{order:-1;top:0;z-index:2;background:var(--bg);padding:6px 0 8px;border-bottom:1px solid var(--none)}aside h2{display:none}.stat{font-size:20px}#info{min-height:0;max-height:34vh;overflow:auto}svg{max-height:none}}
+@media(max-width:800px){main{grid-template-columns:1fr}aside{order:-1;top:0;z-index:2;background:var(--bg);padding:6px 0 8px;border-bottom:1px solid var(--none)}aside h2{display:none}.stat{font-size:20px}aside #info{min-height:0;max-height:34vh;overflow:auto}svg{max-height:none}}
 svg{display:block;width:100%;height:auto;max-height:calc(100vh - 150px);margin:0 auto}
 path{-webkit-tap-highlight-color:transparent;outline:none;stroke:var(--line);stroke-width:.8px;vector-effect:non-scaling-stroke;stroke-linejoin:round;fill-rule:evenodd;cursor:pointer;fill:var(--none)}path.v{fill:var(--vis)}path:hover,path.sel{stroke:var(--fg);stroke-width:2px}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}button{font:inherit;padding:4px 10px;border:1px solid var(--mut);background:transparent;color:var(--fg);border-radius:14px;cursor:pointer}button.on{background:var(--fg);color:var(--bg)}
@@ -200,7 +200,7 @@ ul{margin:4px 0;padding-left:18px}a{color:var(--vis)}.stat{font-size:28px;font-w
 </style></head><body>
 <header><h1>NYC neighborhoods we've explored</h1><div class="sub">Tap a neighborhood for a few spots we keep going back to. Place names from OpenStreetMap, linked to Google Maps.</div></header>
 <main><div><div class="ctl" id="ctl"></div><svg id="map" role="img" aria-label="Map of NYC neighborhoods; explored ones are shaded"></svg>
-<div class="leg"><span><i style="background:var(--vis)"></i>explored</span><span><i style="background:var(--none)"></i>not yet</span></div></div>
+<div class="leg"><span><i style="background:var(--vis)"></i>explored</span><span><i style="background:var(--none)"></i>not yet</span></div><div class="sub" style="font-size:12px;margin-top:6px">Boundaries: NYC Open Data, 2020 Neighborhood Tabulation Areas. Places: OpenStreetMap.</div></div>
 <aside><div class="stat" id="stat"></div><div class="sub" id="stat2"></div><h2>Selected</h2><div id="info" class="sub">Tap a neighborhood.</div></aside></main>
 <script>
 const D=__DATA__;const svg=document.getElementById('map');svg.setAttribute('viewBox',`0 0 ${D.w} ${D.h}`);const NS='http://www.w3.org/2000/svg';
