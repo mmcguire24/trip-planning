@@ -27,11 +27,12 @@ def polygons(kmz):
     out = []
     for pm in root.iter(ns + 'Placemark'):
         raw = (pm.findtext(ns + 'name') or '').replace('\xa0', ' ').strip()
-        rings = []
+        rings = []                                   # [(outer, [holes])]
+        parse = lambda txt: [tuple(map(float, c.split(',')[:2])) for c in txt.split()]
         for poly in pm.iter(ns + 'Polygon'):
             ob = poly.find(f'{ns}outerBoundaryIs//{ns}coordinates')
             if ob is not None:
-                rings.append([tuple(map(float, c.split(',')[:2])) for c in ob.text.split()])
+                rings.append((parse(ob.text), [parse(h.text) for h in poly.findall(f'{ns}innerBoundaryIs//{ns}coordinates')]))
         if not rings or SKIP.search(raw):
             continue
         out.append(dict(name=clean(raw), full=raw, borough=(pm.findtext(ns + 'description') or '').strip().title(), rings=rings))
@@ -52,11 +53,30 @@ def inside(pt, r):
     return c
 
 
+def rdp(pts, eps):
+    """Ramer-Douglas-Peucker, iterative (no recursion limit), endpoints always kept."""
+    if len(pts) < 4:
+        return pts
+    keep = [False] * len(pts); keep[0] = keep[-1] = True; stack = [(0, len(pts) - 1)]
+    while stack:
+        i, j = stack.pop()
+        (x1, y1), (x2, y2) = pts[i], pts[j]; dx, dy = x2 - x1, y2 - y1; L = math.hypot(dx, dy)
+        best, k = -1.0, None
+        for m in range(i + 1, j):
+            x, y = pts[m]
+            d = math.hypot(x - x1, y - y1) if L == 0 else abs(dy * (x - x1) - dx * (y - y1)) / L
+            if d > best:
+                best, k = d, m
+        if k is not None and best > eps:
+            keep[k] = True; stack += [(i, k), (k, j)]
+    return [q for q, kp in zip(pts, keep) if kp]
+
+
 def load_hoods(kmz):
     P = polygons(kmz)
     for p in P:
-        p['area'] = sum(area(r) for r in p['rings'])
-        xs = [x for r in p['rings'] for x, _ in r]; ys = [y for r in p['rings'] for _, y in r]
+        p['area'] = sum(area(o) - sum(area(h) for h in hs) for o, hs in p['rings'])
+        xs = [x for o, _ in p['rings'] for x, _ in o]; ys = [y for o, _ in p['rings'] for _, y in o]
         p['bb'] = (min(xs), min(ys), max(xs), max(ys))
     P.sort(key=lambda p: -p['area'])            # big first = drawn underneath
     for p in P:
@@ -68,7 +88,7 @@ def locate_in(P, lng, lat):
     best = None
     for p in P:
         b = p['bb']
-        if b[0] <= lng <= b[2] and b[1] <= lat <= b[3] and any(inside((lng, lat), r) for r in p['rings']):
+        if b[0] <= lng <= b[2] and b[1] <= lat <= b[3] and any(inside((lng, lat), o) and not any(inside((lng, lat), h) for h in hs) for o, hs in p['rings']):
             if best is None or p['area'] < best['area']:
                 best = p
     return best
@@ -117,15 +137,24 @@ def main():
                 p['saved'].append(dict(name=f['properties'].get('location', {}).get('name', '?'), kind=tag))
 
     # projection: equirectangular, y flipped
-    allx = [x for p in P for r in p['rings'] for x, _ in r]; ally = [y for p in P for r in p['rings'] for _, y in r]
+    allx = [x for p in P for o, _ in p['rings'] for x, _ in o]; ally = [y for p in P for o, _ in p['rings'] for _, y in o]
     x0, x1, y0, y1 = min(allx), max(allx), min(ally), max(ally)
     k = math.cos(math.radians((y0 + y1) / 2)); W = 1000; H = round(W * (y1 - y0) / ((x1 - x0) * k))
-    def proj(x, y): return f'{(x - x0) / (x1 - x0) * W:.1f},{(y1 - y) / (y1 - y0) * H:.1f}'
+    def proj(x, y): return ((x - x0) / (x1 - x0) * W, (y1 - y) / (y1 - y0) * H)
+
+    def ring_path(r):
+        pts = [proj(*q) for q in r]
+        if len(pts) > 1 and pts[0] == pts[-1]:
+            pts = pts[:-1]
+        pts = rdp(pts, 0.35)                     # keeps every vertex that moves the outline > 0.35 px
+        out = [pts[0]] + [q for a, q in zip(pts, pts[1:]) if (round(a[0], 1), round(a[1], 1)) != (round(q[0], 1), round(q[1], 1))]
+        return ('M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in out) + 'Z') if len(out) >= 3 else ''
+
 
     names = json.loads(pathlib.Path(a.names).read_text(encoding='utf8')) if a.names else {}
     data = []
     for p in P:
-        path = ' '.join('M' + ' L'.join(proj(*pt) for pt in r[::2] + r[-1:]) + 'Z' for r in p['rings'])
+        path = ' '.join(ring_path(r) for o, hs in p['rings'] for r in [o, *hs])
         if a.public:
             data.append(dict(name=p['name'], borough=p['borough'], path=path, visited=bool(p['visits']),
                              top=names.get(p['name'] + '|' + p['borough'], []) if p['visits'] else []))
@@ -148,8 +177,10 @@ PUBLIC = r'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta na
 *{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
 header{padding:16px 20px 4px}h1{margin:0;font-size:20px}.sub{color:var(--mut)}
 main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;padding:8px 20px 24px}
-@media(max-width:800px){main{grid-template-columns:1fr}}
-svg{width:100%;height:auto}path{stroke:var(--line);stroke-width:.6;cursor:pointer;fill:var(--none)}path.v{fill:var(--vis)}path:hover,path.sel{stroke:var(--fg);stroke-width:1.6}
+aside{align-self:start;position:sticky;top:8px}
+@media(max-width:800px){main{grid-template-columns:1fr}aside{order:-1;top:0;z-index:2;background:var(--bg);padding:6px 0 8px;border-bottom:1px solid var(--none)}aside h2{display:none}.stat{font-size:20px}#info{min-height:0;max-height:34vh;overflow:auto}svg{max-height:none}}
+svg{display:block;width:100%;height:auto;max-height:calc(100vh - 150px);margin:0 auto}
+path{-webkit-tap-highlight-color:transparent;outline:none;stroke:var(--line);stroke-width:.8px;vector-effect:non-scaling-stroke;stroke-linejoin:round;fill-rule:evenodd;cursor:pointer;fill:var(--none)}path.v{fill:var(--vis)}path:hover,path.sel{stroke:var(--fg);stroke-width:2px}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}button{font:inherit;padding:4px 10px;border:1px solid var(--mut);background:transparent;color:var(--fg);border-radius:14px;cursor:pointer}button.on{background:var(--fg);color:var(--bg)}
 aside h2{font-size:15px;margin:14px 0 4px}#info{min-height:120px;padding:10px;border:1px solid var(--none);border-radius:8px}
 .leg{display:flex;gap:14px;color:var(--mut);font-size:13px;margin:4px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-1px}
