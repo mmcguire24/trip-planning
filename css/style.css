@@ -141,6 +141,7 @@ tr:last-child td { border-bottom: none; }
 .day .num span:first-child { display: none; }
 .day.travel .num b { background: var(--accent); color: #fff; }
 .day.travel { border-left: 1px solid var(--line); }
+.day .date { color: var(--accent-ink); font-size: .8125rem; font-weight: 600; letter-spacing: .02em; }
 .day h3 { margin: 0; font-size: 1.125rem; }
 .day .where { color: var(--ink-2); font-size: .875rem; }
 .day ul { margin: 8px 0 0; padding-left: 20px; }
