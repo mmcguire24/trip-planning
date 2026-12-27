@@ -6,6 +6,7 @@ A small static site (plain HTML/CSS, no build step) planning a family trip to Ja
 | --- | --- |
 | `index.html` | Overview: the three itineraries, what's decided and what's open |
 | `itineraries/alps-kyoto-11.html` | Alps, Kyoto & the Japan Sea: Tokyo, Takayama, Kyoto (+ Miyazu, Nara & Uji), Tokyo |
+| `itineraries/niigata-alps-kyoto-11.html` | Snow Country, Alps & Kyoto: the lead plan with a Niigata night (Kiyotsu tunnel, Hakkaisan, Satoyama Jujo); Kyoto 3 nights |
 | `itineraries/tokyo-sendai-10.html` | Tokyo, Sendai & Yamagata: Matsushima, Yamadera, Ginzan Onsen |
 | `itineraries/alps-villages-10.html` | Alps & Kiso Valley: Matsumoto, Kamikōchi, Magome, Tsumago |
 | `village-options.html` | Four quieter village regions compared |

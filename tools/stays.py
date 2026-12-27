@@ -12,6 +12,7 @@ REGIONS = [
  ('okuhida', 'Okuhida hot-spring villages', 'Small family inns about 1 hr by bus from Takayama, below the Northern Alps peaks. One way to use them: swap one Takayama night for a mountain night and ride the Shin-Hotaka Ropeway.', '#9a3412', 'Option for Alps &amp; Kyoto, Day 3 or 4'),
  ('kyoto', 'Kyoto', '4 nights on the lead plan. A whole machiya townhouse keeps the six of us together; the ryokan are one-night splurges.', '#a16207', 'Alps &amp; Kyoto, Days 5–8'),
  ('japansea', 'Miyazu, Amanohashidate &amp; Ine', 'Only if the Miyazu day trip becomes an overnight (see Variations on the lead plan). Ine is about 40 minutes from Amanohashidate by car or bus.', '#0e7490', 'Option for Alps &amp; Kyoto, Day 7'),
+ ('niigata', 'Niigata snow country', 'For the Niigata, Alps &amp; Kyoto plan: one night between Tokyo and Takayama. There is no ORIX hotel in Niigata.', '#0f766e', 'Niigata, Alps &amp; Kyoto, Day 3'),
  ('tokyo', 'Tokyo', 'The final nights on any plan.', '#1e40af', 'All plans, last nights'),
  ('nagano', 'Matsumoto, Kiso Valley &amp; Shirahone', 'For the Alps &amp; Kiso villages plan.', '#166534', 'Alps &amp; Kiso villages'),
  ('orix', 'ORIX hotels that fit a route', 'ORIX Hotels &amp; Resorts properties near our stops.', '#6b7280', 'Various'),
@@ -120,6 +121,17 @@ S = [
   'Its best-known bath is a large mixed-gender outdoor pool, and guides call it adult-oriented. Check the bath setup before booking with family.',
   [('Japan Ryokan Guide','https://www.japanryokanguide.com/en/ryokans/shirahone-awanoyu')]),
 
+ ('satoyamajujo','niigata','Satoyama Jujo (Minami-uonuma)',[37.135,138.915],'Design hotel in an old snow-country farmhouse · 13 rooms',
+  'Folk architecture with Scandinavian touches, an open-air onsen looking at Mount Makihata, and SANABURI, a farm-to-table restaurant of snow-country cooking with a kitchen tour before dinner. Listed by Michelin and The World\'s 50 Best Discovery. About 80 minutes from Tokyo by shinkansen (Urasa).',
+  'Rates are on its booking page only; not checked yet.',
+  'Only 13 rooms, so 3 rooms for us is a big share: book early. No elevator. Dinner at 5:00 or 7:30; check in by 6:30.',
+  [('Official site','https://satoyama-jujo.com/en/'),('Michelin Guide','https://guide.michelin.com/ch/it/hotels-stays/niigata-prefecture/satoyama-jujo-7822'),("World's 50 Best Discovery",'https://www.theworlds50best.com/discovery/Establishments/Japan/Minami-uonuma-shi/Satoyama-Jujo.html')]),
+ ('takashimaya','niigata','Koshi no yado Takashimaya (Iwamuro Onsen)',[37.737,138.829],'Historic onsen ryokan near Niigata city',
+  'A traditional inn in the Iwamuro hot-spring town, about 40 minutes from Niigata city. Known for its breakfast (its homemade miso-marinated salmon placed in a Rakuten breakfast contest).',
+  'Tabelog lists it at about ¥20,000–30,000.',
+  'Only fits the Niigata city version of the plan. Guest rating about 9.2, but from few reviews.',
+  [('Rakuten Travel','https://travel.rakuten.com/usa/en-us/hotel_info_item/cnt_japan/sub_niigata_prefecture/cty_niigata_city/10123456794901/'),('LIVE JAPAN: Niigata onsen ryokan','https://livejapan.com/en/in-tohoku/in-pref-niigata/in-niigata_sado/article-a3000274')]),
+
  ('crosskyoto','orix','CROSS Hotel Kyoto (ORIX)',[35.007,135.770],'City hotel',
   'Central Kyoto hotel from ORIX. A nice hotel rather than a standout stay.',
   'Check ORIX site.', '',
@@ -180,6 +192,7 @@ page = f'''<!DOCTYPE html>
     <nav class="main">
       <a href="./">Overview</a>
       <a class="lead" href="itineraries/alps-kyoto-11.html" title="Lead plan">Alps &amp; Kyoto</a>
+      <a href="itineraries/niigata-alps-kyoto-11.html">Niigata, Alps &amp; Kyoto</a>
       <a href="itineraries/tokyo-sendai-10.html">Tokyo &amp; Sendai</a>
       <a href="itineraries/alps-villages-10.html">Alps &amp; Kiso villages</a>
       <a href="village-options.html">Village options</a>
