@@ -1,0 +1,6 @@
+
+# Personal data exports (Google Takeout etc.) - never commit
+private/
+takeout*/
+Takeout/
+__pycache__/
