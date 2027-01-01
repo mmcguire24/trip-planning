@@ -1,0 +1,6 @@
+{
+  // Static site on Cloudflare Workers. Files listed in .assetsignore are not published.
+  "name": "trip-planning",
+  "compatibility_date": "2026-12-31",
+  "assets": { "directory": "." }
+}
